@@ -119,10 +119,10 @@ Activity가 Stack에 쌓이지 않게 함, 로딩 화면(SplashActivity) 등에 
 ** Flag 외에, Manifest.xml 파일에서 아래와 같이 "noHistory=true"를 사용하는 것.
 
  `<activity
-            android:name=".login.SplashActivity"
-            android:theme="@style/SplashTheme"
-            **android:noHistory="true"**
-            android:screenOrientation="portrait">
+            android:name=".login.SplashActivity". 
+            android:theme="@style/SplashTheme". 
+            **android:noHistory="true"**. 
+            android:screenOrientation="portrait">. 
 </activity>`
 
 
