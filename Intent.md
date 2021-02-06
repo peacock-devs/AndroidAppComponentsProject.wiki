@@ -23,7 +23,7 @@
 ## 컴포넌트 이름
 시작할 컴포넌트 이름을 넣는다. 이것이 있으면 명시적, 없으면 암시적 인텐트가 된다.
 만약 인텐트로 서비스를 시작하려면 반드시 컴포넌트 이름을 명시해야만 한다.
-형식은 패키지명이 포함된 클래스이름(com.example.ExampleActivity)이며 컴포넌트 이름을 [setComponent()](https://www.notion.so/Google-Notion-3f2bf57ab3614fdb8466dacb88fbc561), [setClass()](https://www.notion.so/Google-Notion-3f2bf57ab3614fdb8466dacb88fbc561), [setClassName()](https://www.notion.so/Google-Notion-3f2bf57ab3614fdb8466dacb88fbc561) 아니면 인텐트 생성자를 통해 지정할 수 있다.
+형식은 패키지명이 포함된 클래스이름(com.example.ExampleActivity)이며 컴포넌트 이름을 [setComponent()](https://developer.android.com/reference/android/content/Intent#setComponent(android.content.ComponentName)), [setClass()](https://developer.android.com/reference/android/content/Intent#setClass(android.content.Context,%20java.lang.Class%3C?%3E)), [setClassName()](https://developer.android.com/reference/android/content/Intent#setClassName(java.lang.String,%20java.lang.String)) 아니면 인텐트 생성자를 통해 지정할 수 있다.
 
 ## 액션(Action)
 수행할 일반적인 액션을 표시한 문자열이다. 브로드캐스트 인텐트의 경우 액션 명이 시스템을 통해 전파된다. 액션은 나머지 인텐트 파라미터인 data와 extras를 어떻게 취급할지를 결정한다.
