@@ -26,14 +26,18 @@ startActivity(
     }
 )
 ```  
+<br/>
   
 
 ### MultiTask
 백그라운드에 여러개의 task가 존재할 수 있다. 그러나, 사용자의 백그라운드에 실행중인 task가 여러개라면, 시스템이 메모리 확보를 위해 몇몇의 activity 들을 제거할 수 있다. 이 때 시스템은 아래의 프로세스 우선순위에 따라 프로세스를 kill 하게 된다.  
-![](https://user-images.githubusercontent.com/24906264/107113747-37801c00-68a4-11eb-8ebf-e9b440765272.png)  
+![](https://user-images.githubusercontent.com/24906264/107113747-37801c00-68a4-11eb-8ebf-e9b440765272.png) <br/><br/>
 
 
 ### 현재 실행중인 Task 목록 확인해보기
 `adb`를 이용해 현재 기기의 실행중인 task 목록을 확인해볼 수 있다.  
-`adb shell dumpsys activity | grep -i run`
+`adb shell dumpsys activity | grep -i run` <br/><br/>
 
+### Reference
+* [https://developer.android.com/guide/components/activities/tasks-and-back-stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack)
+* https://medium.com/androiddevelopers/who-lives-and-who-dies-process-priorities-on-android-cb151f39044f
