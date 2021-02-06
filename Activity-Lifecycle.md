@@ -36,13 +36,14 @@ onTopResumedActivityChanged(boolean) 호출하여 최상단 resumedActivity의 �
 **onPause**  
 * 유저와 더이상 상호 작용 불가(일부 화면만 가려져있는상태)  
 * 허니콤 이후부터는 현 메서드에서는 App Process Kill 불가능(UI 상태저장 및 영속성이 필요한 데이터는 현 메서드에서 저장해야함)  
+>Note the "Killable" column in the above table -- for those methods that are marked as being killable, after that method returns the process hosting the activity may be killed by the system at any time without another line of its code being executed. Because of this, you should use the onPause() method to write any persistent data (such as user edits) to storage. In addition, the method onSaveInstanceState(android.os.Bundle) is called before placing the activity in such a background state, allowing you to save away any dynamic instance state in your activity into the given Bundle, to be later received in onCreate(Bundle) if the activity needs to be re-created. See the Process Lifecycle section for more information on how the lifecycle of a process is tied to the activities it is hosting. Note that it is important to save persistent data in onPause() instead of onSaveInstanceState(Bundle) because the latter is not part of the lifecycle callbacks, so will not be called in every situation as described in its documentation.
+
 
 **onStop**  
 * 더이상 화면이 유저에게 보이지 않는 상태  
 
 **onDestroy**  
 * 액티비티 종료  
-
 
 
 ***
