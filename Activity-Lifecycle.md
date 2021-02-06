@@ -1,6 +1,6 @@
 # Activity Lifecycle
-## 엑티비티 기본 생명주기  
-**onCreate -> onStart -> onResume -> onPause -> onStop -> onDestroy**  
+## 엑티비티 기본 생명주기 설명   
+### onCreate -> onStart -> onResume -> onPause -> onStop -> onDestroy  
 
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113522-cdb34280-68a2-11eb-95da-769284839015.png">  
 
@@ -44,6 +44,11 @@ onTopResumedActivityChanged(boolean) 호출하여 최상단 resumedActivity의 �
 
 **onDestroy**  
 * 액티비티 종료  
+
+***
+
+
+
 
 
 ***
