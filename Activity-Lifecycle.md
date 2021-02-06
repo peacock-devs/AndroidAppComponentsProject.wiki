@@ -35,3 +35,7 @@ onTopResumedActivityChanged(boolean) 호출하여 최상단 resumedActivity의 �
 
 ***
 ### Summary
+
+### Reference  
+https://developer.android.com/guide/components/activities/activity-lifecycle?hl=en  
+https://developer.android.com/reference/android/app/Activity#onCreate(android.os.Bundle  
