@@ -96,8 +96,8 @@ onCreate(가로 상태인 액티비티 생성) -> onStart -> onResume -> onPause
 
 ### 액티비티 이동에 따른 회전 생명주기  
 **시나리오 : Activity2 --(Back)--> Activity1**   
-가로 상태인 Activity2 세로로 회전 -> onPause(Activity2) -> onStop(Activity2) -> onDestroy(Activity2) --세로 상태인 Activity2 생성--> onCreate(Activity2) -> onStart(Activity2) -> onResume(Activity2)
---(Back)--> onPause(Activity2) -> onDestroy(Activity1) -> onCreate(Activity1) -> onStart(Activity1) -> onResume(Activity1) -> onStop(Activity2) -> onDestroy(Activity2)
+**가로 상태인 Activity2 세로로 회전**  ->  onPause(Activity2)  ->  onStop(Activity2)  ->  onDestroy(Activity2) --**세로 상태인 Activity2 생성**--> onCreate(Activity2)  ->  onStart(Activity2)  ->  onResume(Activity2)
+--(Back)--> onPause(Activity2)  ->  onDestroy(Activity1)  ->  onCreate(Activity1)  ->  onStart(Activity1)  ->  onResume(Activity1)  -> onStop(Activity2)  ->  onDestroy(Activity2)
 
 <img width="682" alt="rotate" src="https://user-images.githubusercontent.com/44129630/109372343-5cd4d880-78ec-11eb-801e-8a74c8ce9596.png">
 
