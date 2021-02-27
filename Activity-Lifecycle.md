@@ -34,25 +34,22 @@
 onTopResumedActivityChanged(boolean) 호출하여 최상단 resumedActivity의 여부를 알수있음  
 <br/>
 <br/>
-화면 1개   
-<br/>
-　현앱 액티비티 전면  
-<br/>
+
+
+　**화면 1개**   
+　　<현앱 액티비티 전면>  
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113790-8f1e8780-68a4-11eb-967d-d29d5b65e0cf.png">  
 <br/>
-<br/>
-　홈버튼 클릭으로 현앱 액티비티 내림  
-<br/>  
+　<홈버튼 클릭으로 현앱 액티비티 내림>  
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113822-cc831500-68a4-11eb-8b9b-137a77f10f14.png">  
 
 <br/><br/>
 
-화면 동시 2개(분할 화면)  
-<br/>
-　현앱 전면  
+　**화면 동시 2개(분할 화면)**  
+　　<현앱 전면>  
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113914-5df28700-68a5-11eb-9932-c007a3e26fb0.png">  
 <br/>
-　다른앱으로 포커스 전환  
+　　<다른앱으로 포커스 전환>  
 <br/>
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113925-7498de00-68a5-11eb-9d62-f7b5f30e994a.png">  
 
