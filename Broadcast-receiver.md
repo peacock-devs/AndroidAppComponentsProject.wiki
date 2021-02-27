@@ -30,4 +30,4 @@ targetSDK 에 따라서 시스템 브로드캐스트의 동작 방식이 다를 
 특히, Android 8.0 이상(api 26)부터는 manifest파일에 receiver를 등록할 수 없다.
 > If your app targets API level 26 or higher, you cannot use the manifest to declare a receiver for implicit broadcasts (broadcasts that do not target your app specifically), except for a few implicit broadcasts that are exempted from that restriction. In most cases, you can use scheduled jobs instead.
 
-__앱내에서 사용가능한 LocalBroadcastManager가 있었으나 deplecated 되고 옵저버 패턴을 구현한 LiveData나 reactive streams를 써야한다.
+_앱내에서 사용가능한 LocalBroadcastManager가 있었으나 deplecated 되고 옵저버 패턴을 구현한 LiveData나 reactive streams를 써야한다._
