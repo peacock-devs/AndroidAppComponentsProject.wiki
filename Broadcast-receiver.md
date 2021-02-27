@@ -145,3 +145,24 @@ onReceive() 시스템은 메모리를 회수하기위해 언제든지 프로세�
     - 수신자의 **`onReceive()`** 메서드에서 **`[goAsync()](https://developer.android.com/reference/android/content/BroadcastReceiver#goAsync())`**를 호출하고 **`[BroadcastReceiver.PendingResult](https://developer.android.com/reference/android/content/BroadcastReceiver.PendingResult)`**를 백그라운드 스레드에 전달합니다. 이렇게 하면 **`onReceive()`**의 반환 후 브로드캐스트가 활성 상태로 유지됩니다. 그러나 이 방법을 사용하더라도 시스템은 브로드캐스트가 매우 빠르게(10초 미만에) 완료될 것으로 예상합니다. 따라서 작업을 또 다른 스레드로 이동하여 기본 스레드에 문제가 발생하지 않도록 할 수 있습니다.
     - **`[JobScheduler](https://developer.android.com/reference/android/app/job/JobScheduler)`**를 사용하여 작업을 예약합니다. 자세한 내용은 [지능형 작업 예약](https://developer.android.com/topic/performance/scheduling.html)을 참조하세요.
 - 특히 둘 이상의 수신자가 있다면 사용자 환경에 충돌이 발생하기 때문에 broadcast receiver에서 활동을 시작하지 않아야 합니다. 대신 [알림](https://developer.android.com/guide/topics/ui/notifiers/notifications) 표시를 고려해야 합니다.
+
+#암시적 브로드캐스트 예외
+Android 8.0(API 레벨 26) [백그라운드 실행 제한](https://developer.android.com/about/versions/oreo/background#broadcasts)의 일환으로 API 레벨 26 이상을 타겟팅하는 앱은 암시적 브로드캐스트의 broadcast receiver를 manifest에 더 이상 등록할 수 없습니다. 하지만 현재 몇몇 브로드캐스트는 이러한 제한에서 제외됩니다. 앱이 타겟팅하는 API 레벨과 관계없이 앱은 다음 브로드캐스트의 리스너를 계속 등록할 수 있습니다.
+
+**참고:** 이러한 암시적 브로드캐스트가 여전히 백그라운드에서 작동하더라도 리스너 등록을 피해야 합니다.
+
+## 정적, 암시적, Implicit BroadcastReceiver
+
+Receiver 를 고정해서 등록해 놓고 원하는 방송만 수신하는 receiver 다.
+
+- 사용자가 직접 AndroidManifest.xml 파일에 receiver 를 등록하는 방식이다.
+- 한번 등록하면 해제할 수 없다.
+- 해당 앱이 설치될 때 자동으로 등록된다.
+
+##동적, 명시적, Explicit BroadcastReceiver
+Receiver 를 원하는 시점에 등록(registerReceiver) 과 해제(unregisterReceiver) 하여 자유롭게 사용한다.
+
+- 메니페스트에 등록하지않고 소스상에 등록을 한다.
+- 자신이 등록한 component 의 생명 주기가 끝나면 사라진다.
+
+(Context 가 요효할 동안 동작한다.)
