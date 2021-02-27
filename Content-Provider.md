@@ -1,11 +1,14 @@
 # 컨텐트 프로바이더란 ? 
 
 ![Untitled](https://user-images.githubusercontent.com/39053068/109372401-ac1b0900-78ec-11eb-95c8-4714105d2b33.png)
+
 Figure 1. 컨텐트 프로바이더라 어떻게 스토리지 접근을 관리하는지 표현한 그림
 
 * 데이터를 공유하고자하면 프로바이더를 사용해야 한다.
 * 밑의 그림과 같은 추상화로 중간에 스토리지를 바꾼다고 해도 기존 어플리케이션에 코드 변경없이 완료할 수 있다.
 ![Untitled (1)](https://user-images.githubusercontent.com/39053068/109372475-1cc22580-78ed-11eb-95cc-96b3e33c7b3f.png)
+
+Figure 2. 컨텐트 프로바이더 스토리지 마이그레이션 그림
 
 # 사용 예
 * 커스텀 검색어 제안을 구현하고 싶을 때
