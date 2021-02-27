@@ -91,6 +91,8 @@ onCreate(Activity1) -> onStart(Activity1) -> onResume(Activity1) -> onPause(Acti
 **시나리오 : 가로 상태인 액티비티 세로로 회전**  
 onCreate(가로 상태인 액티비티 생성) -> onStart -> onResume -> onPause -> onStop -> onDestroy --세로 상태인 새로운 액티비티 생성(기존에 생성되었던 액티비티와 해시코드 값 다름)--> onCreate -> onStart -> onResume(전면)
 
+<br/>
+<br/>
 
 ### 액티비티 이동에 따른 회전 생명주기  
 **시나리오 : Activity2 --(Back)--> Activity1**   
