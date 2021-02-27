@@ -49,9 +49,6 @@ onTopResumedActivityChanged(boolean) 호출하여 최상단 resumedActivity의 �
 
 
 
-
-
-***
 ### Summary
 
 ### Reference  
