@@ -27,7 +27,7 @@ onTopResumedActivityChanged(boolean) 호출하여 최상단 resumedActivity의 �
 홈버튼 클릭으로 엑티비티 내림
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113822-cc831500-68a4-11eb-8b9b-137a77f10f14.png">  
 
-    **화면 동시 2개(분할 화면)**  
+**화면 동시 2개(분할 화면)**  
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113914-5df28700-68a5-11eb-9932-c007a3e26fb0.png">  
 다른앱으로 포커스 전환
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113925-7498de00-68a5-11eb-9d62-f7b5f30e994a.png">  
