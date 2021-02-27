@@ -104,15 +104,6 @@ onCreate(가로 상태인 액티비티 생성) -> onStart -> onResume -> onPause
 
 
 
-
-
-
-
-
-
-
-### Summary
-
 ***
 ### Reference  
 https://developer.android.com/guide/components/activities/activity-lifecycle?hl=en  
