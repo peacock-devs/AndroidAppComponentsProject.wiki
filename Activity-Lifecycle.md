@@ -10,7 +10,8 @@
 * onCreate에서 finish() 메서드 호출 시 바로 onDistroy() 호출됨(즉, onStart, onResume, onPause, onStop 생략됨)  
   
 <img align="center" src="https://user-images.githubusercontent.com/44129630/107113745-30f1a480-68a4-11eb-864b-cb7007d84657.png">  
-     
+<br/>
+<br/> 
 **onStart**  
 * 사용자에게 화면이 보여지기 시작하는 단계  
 * onStart에서 finish() 호출 시 바로 onStop() 호출 (즉, onResume, onPause 생략됨)    
