@@ -99,39 +99,33 @@ class CustomAdapter(private val dataSet: Array<String>) :
 특정 요구에 맞게 RecyclerView 개체를 커스텀할 수 있습니다. RecyclerView로 동적 목록 만들기에 설명 된 표준 클래스는 대부분의 개발자가 필요로하는 모든 기능을 제공합니다. 많은 경우에 필요한 유일한 사용자 지정은 각 뷰 홀더에 대한 뷰를 디자인하고 해당 뷰를 적절한 데이터로 업데이트하는 코드를 작성하는 것입니다. 그러나 앱에 특정 요구 사항이있는 경우 다양한 방법으로 표준 동작을 수정할 수 있습니다.
 
 ## 레이아웃 수정
-RecyclerView는 레이아웃 관리자를 사용하여 화면에 개별 항목을 배치하고 더 이상 사용자에게 표시되지 않는 항목보기를 재사용 할시기를 결정합니다. 뷰를 재사용 (또는 재활용)하기 위해 레이아웃 관리자는 어댑터에게 뷰의 내용을 데이터 세트의 다른 요소로 대체하도록 요청할 수 있습니다. 이러한 방식으로 뷰를 재활용하면 불필요한 뷰 생성을 피하거나 값 비싼 findViewById () 조회를 수행하여 성능이 향상됩니다. Android 지원 라이브러리에는 세 가지 표준 레이아웃 관리자가 포함되어 있으며 각 관리자는 다양한 사용자 지정 옵션을 제공합니다. 
+RecyclerView는 레이아웃 매니저를 사용하여 화면에 개별 항목을 배치하고 더 이상 사용자에게 표시되지 않는 아이템 뷰를 재사용 할 시기를 결정합니다. 뷰를 재사용 (또는 재활용)하기 위해 레이아웃 매니저는 어댑터에게 뷰의 내용을 데이터 세트의 다른 요소로 대체하도록 요청할 수 있습니다. 이러한 방식으로 뷰를 재활용하면 불필요한 뷰 생성을 피해 무거운 findViewById () 사용하지 않아 성능이 향상됩니다. Android 지원 라이브러리에는 세 가지 표준 레이아웃 매니저가 포함되어 있으며 각 매니저는 다양한 사용자 지정 옵션을 제공합니다. 
 * LinearLayoutManager는 항목을 1 차원 목록으로 정렬합니다. LinearLayoutManager와 함께 RecyclerView를 사용하면 이전 ListView 레이아웃과 같은 기능이 제공됩니다. * GridLayoutManager는 바둑판의 사각형과 같은 2 차원 격자로 항목을 정렬합니다. GridLayoutManager와 함께 RecyclerView를 사용하면 이전 GridView 레이아웃과 같은 기능이 제공됩니다. 
 * StaggeredGridLayoutManager는 미국 국기의 별처럼 각 열이 이전 열과 약간 오프셋 된 2 차원 격자로 항목을 정렬합니다.
  이러한 레이아웃 관리자가 필요에 맞지 않으면 RecyclerView.LayoutManager 추상 클래스를 확장하여 직접 만들 수 있습니다.
 
-## 아이템 애니메이션 추가하기클래스
-* RecyclerView는 데이터에 해당하는 뷰를 포함하는 ViewGroup이다. 그것은 뷰이기도해서 다른 UI요소를 추가하는 방식으로 레이아웃에 추가합니다.
-* 목록의 각 개별 요소는 뷰 홀더 객체에 의해 정의됩니다. 뷰 홀더가 생성될때는 연결된 데이터가 없습니다. 뷰 홀더가 생성되면 Recycler View는 뷰 홀더를 데이터에 바인딩합니다. RecyclerView.ViewHolder를 상속하여 뷰 홀더를 정의합니다.
-* RecyclerView는 어댑터에서 메서드를 호출하여 이러한 뷰를 요청하고 뷰를 데이터에 바인딩합니다. RecyclerView.Adapter를 확장하여 어댑터를 정의합니다.
-* 레이아웃 매니저는 목록의 개별 요소를 정렬합니다. RecyclerView 라이브러리에서 제공하는 레이아웃 매니저 중 하나를 사용하거나 직접 정의 할 수 있습니다. 레이아웃 매니저는 모두 라이브러리의 LayoutManager 추상 클래스를 기반으로합니다.
-
-
-
 ## 아이템 애니메이션 추가하기
-항목이 변경 될 때마다 RecyclerView는 애니메이터를 사용하여 모양을 변경합니다. 이 애니메이터는 추상 RecyclerView.ItemAnimator 클래스를 확장하는 객체입니다. 기본적으로 RecyclerView는 DefaultItemAnimator를 사용하여 애니메이션을 제공합니다. 사용자 지정 애니메이션을 제공하려면 RecyclerView.ItemAnimator를 확장하여 고유 한 애니메이터 개체를 정의 할 수 있습니다.
+항목이 변경 될 때마다 RecyclerView는 애니메이터를 사용하여 모양을 변경합니다. 이 애니메이터는 추상 RecyclerView.ItemAnimator 클래스를 상속하는 객체입니다. 기본적으로 RecyclerView는 DefaultItemAnimator를 사용하여 애니메이션을 제공합니다. 사용자 지정 애니메이션을 제공하려면 RecyclerView.ItemAnimator를 상속하여 고유 한 애니메이터 개체를 정의 할 수 있습니다.
 
 ## 목록 아이템 선택 가능하게 하기
-recyclerview-selection 라이브러리를 사용하면 사용자가 터치 또는 마우스 입력을 사용하여 RecyclerView 목록에서 항목을 선택할 수 있습니다. 선택한 항목의 시각적 표현을 제어 할 수 있습니다. 또한 선택할 수있는 항목 및 선택할 수있는 항목 수와 같은 선택 동작을 제어하는 정책을 계속 제어 할 수 있습니다.
+recyclerview-selection 라이브러리를 사용하면 사용자가 터치 또는 마우스 입력을 사용하여 RecyclerView 목록에서 항목을 선택할 수 있습니다. 선택한 항목의 시각적 표현을 제어 할 수 있습니다. 또한 선택할 수 있는 항목 및 선택할 수 있는 항목 수와 같은 선택 동작을 제어하는 정책을 계속 제어 할 수 있습니다.
 
 RecyclerView에 선택기능을 추가하기 위해선 다음 과정을 따라야 합니다.
 1. 사용할 선택 키 유형을 결정한 다음 ItemKeyProvider를 빌드합니다. 선택한 항목을 식별하는 데 사용할 수있는 세 가지 키 유형은 Parcelable (및 Uri와 같은 모든 하위 클래스), String 및 Long입니다. 선택 키 유형에 대한 자세한 내용은 SelectionTracker.Builder를 참조하십시오.
 
 2. ItemDetailsLookup을 구현합니다. ItemDetailsLookup을 사용하면 선택 라이브러리에서 MotionEvent가 지정된 RecyclerView 항목에 대한 정보에 액세스 할 수 있습니다. RecyclerView.ViewHolder 인스턴스에 의해 백업 (또는 추출) 된 ItemDetails 인스턴스의 팩토리입니다.
 
-3.RecyclerView에서 항목보기를 업데이트하여 사용자가 항목을 선택했거나 선택 취소했음을 반영합니다. 선택 라이브러리는 선택한 항목에 대한 기본 시각적 장식을 제공하지 않습니다. onBindViewHolder ()를 구현할 때이를 제공해야합니다. 권장되는 접근 방식은 다음과 같습니다. onBindViewHolder ()에서 View 객체에 대해 setActivated () (setSelected () 아님)를 true 또는 false (항목이 선택되었는지 여부에 따라 다름)로 호출합니다. 활성화 된 상태를 나타내도록보기의 스타일을 업데이트합니다. 색상 상태 목록 리소스를 사용하여 스타일을 구성하는 것이 좋습니다.
+3.RecyclerView에서 항목보기를 업데이트하여 사용자가 항목을 선택했거나 선택 취소했음을 반영합니다. 선택 라이브러리는 선택한 항목에 대한 기본 시각적 장식을 제공하지 않습니다. onBindViewHolder ()를 구현할 때 이를 제공해야합니다. 권장되는 접근 방식은 다음과 같습니다. onBindViewHolder ()에서 View 객체에 대해 setActivated () (setSelected () 아님)를 true 또는 false (항목이 선택되었는지 여부에 따라 다름)로 호출합니다. 활성화 된 상태를 나타내도록 보기의 스타일을 업데이트합니다. 색상 상태 목록 리소스를 사용하여 스타일을 구성하는 것이 좋습니다.
 
-4. ActionMode를 사용하여 사용자에게 선택 항목에 대한 작업을 수행하는 도구를 제공합니다. 선택이 변경 될 때 알림을받을 SelectionTracker.SelectionObserver를 등록합니다. 선택 항목이 처음 생성되면 ActionMode를 시작하여이를 사용자에게 표시하고 선택 항목 별 작업을 제공합니다. 예를 들어, ActionMode 막대에 삭제 버튼을 추가하고 막대의 뒤로 화살표를 연결하여 선택을 취소 할 수 있습니다. 선택 항목이 비어있는 경우 (사용자가 마지막으로 선택 항목을 지운 경우) 작업 모드를 종료하는 것을 잊지 마십시오.
+4. ActionMode를 사용하여 사용자에게 선택 항목에 대한 작업을 수행하는 도구를 제공합니다.
+ 선택이 변경 될 때 알림을받을 SelectionTracker.SelectionObserver를 등록합니다. 선택 항목이 처음 생성되면 ActionMode를 시작하여이를 사용자에게 표시하고 선택 항목 별 작업을 제공합니다. 예를 들어, ActionMode 막대에 삭제 버튼을 추가하고 막대의 뒤로 화살표를 연결하여 선택을 취소 할 수 있습니다. 선택 항목이 비어있는 경우 (사용자가 마지막으로 선택 항목을 지운 경우) 작업 모드를 종료하는 것을 잊지 마십시오.
 
-5. 해석 된 보조 작업 수행 이벤트 처리 파이프 라인의 끝에서 라이브러리는 사용자가 항목을 탭하여 활성화를 시도하거나 항목 또는 선택한 항목 집합을 끌어서 놓기를 시도하고 있음을 결정할 수 있습니다. 적절한 청취자를 등록하여 이러한 해석에 반응하십시오. 자세한 내용은 SelectionTracker.Builder를 참조하십시오.
+5. 해석 된 보조 작업 수행 이벤트 처리 
+파이프 라인의 끝에서 라이브러리는 사용자가 항목을 탭하여 활성화를 시도하거나 항목 또는 선택한 항목 집합을 끌어서 놓기를 시도하고 있음을 결정할 수 있습니다. 적절한 청취자를 등록하여 이러한 해석에 반응하십시오. 자세한 내용은 SelectionTracker.Builder를 참조하십시오.
 
-6. Assemble everything with SelectionTracker.Builder
+6. SelectionTracker.Builder로 모두 조합하기
 The following example shows how to put these pieces together by using the Long selection key:
-
+밑에 예제는 롱클 릭 셀렉션 키를 이용해 이 조각들을 어떻게 합치는지 보여줍니다.
 ```kotlin
 var tracker = SelectionTracker.Builder(
     "my-selection-id",
@@ -143,4 +137,5 @@ var tracker = SelectionTracker.Builder(
         .build()
 ```
 SelectionTracker 인스턴스를 빌드하려면 앱에서 RecyclerView를 SelectionTracker.Builder로 초기화하는 데 사용한 것과 동일한 RecyclerView.Adapter를 제공해야합니다. 따라서 RecyclerView.Adapter가 생성 된 후 SelectionTracker 인스턴스가 생성 된 후 RecyclerView.Adapter에 주입되어야 할 가능성이 높습니다. 그렇지 않으면 onBindViewHolder () 메서드에서 항목의 선택된 상태를 확인할 수 없습니다.
-7.  활동 라이프 사이클 이벤트에 선택을 포함합니다. 활동 수명주기 이벤트 전체에서 선택 상태를 유지하려면 앱이 활동의 ​​onSaveInstanceState () 및 onRestoreInstanceState () 메서드에서 선택 추적기의 onSaveInstanceState () 및 onRestoreInstanceState () 메서드를 각각 호출해야합니다. 또한 앱은 SelectionTracker.Builder 생성자에 고유 한 선택 ID를 제공해야합니다. 이 ID는 활동 또는 프래그먼트에 둘 이상의 별개의 선택 가능한 목록이있을 수 있으며 모두 저장된 상태로 유지되어야하기 때문에 필요합니다.
+7.  액티비티 라이프 사이클 이벤트에 선택을 포함합니다. 
+액티비티 수명주기 이벤트 전체에서 선택 상태를 유지하려면 앱이 활동의 ​​onSaveInstanceState () 및 onRestoreInstanceState () 메서드에서 선택 추적기의 onSaveInstanceState () 및 onRestoreInstanceState () 메서드를 각각 호출해야합니다. 또한 앱은 SelectionTracker.Builder 생성자에 고유 한 선택 ID를 제공해야합니다. 이 ID는 활동 또는 프래그먼트에 둘 이상의 별개의 선택 가능한 목록이있을 수 있으며 모두 저장된 상태로 유지되어야하기 때문에 필요합니다.
