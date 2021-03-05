@@ -75,7 +75,7 @@ view holder는 view를 감싸고 이 뷰는 RecyclerView가 관리한다.
 `
 
 
-각각의 뷰 아이템은 평소와 같이 XML 레이아웃 파일에 정의됩니다. 이 경우 앱에는 다음과 같은 text_row_item.xml 파일이 있습니다.
+
 
 
 `<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
