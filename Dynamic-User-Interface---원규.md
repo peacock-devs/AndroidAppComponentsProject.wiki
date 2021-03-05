@@ -35,7 +35,8 @@ view holder는 view를 감싸고 이 뷰는 RecyclerView가 관리한다.
 
 다음은 데이터 목록을 표시하는 중첩 된 ViewHolder가있는 간단한 어댑터의 일반적인 예입니다. 이 경우 RecyclerView는 간단한 텍스트 요소 목록을 표시합니다. 어댑터에는 ViewHolder 요소에 대한 텍스트가 포함 된 문자열 배열이 전달됩니다.
 
-`class CustomAdapter(private val dataSet: Array<String>) :
+`
+class CustomAdapter(private val dataSet: Array<String>) :
         RecyclerView.Adapter<CustomAdapter.ViewHolder>() {
 
     /**
@@ -75,10 +76,11 @@ view holder는 view를 감싸고 이 뷰는 RecyclerView가 관리한다.
 `
 
 
+각각의 뷰 아이템은 평소와 같이 XML 레이아웃 파일에 정의됩니다. 이 경우 앱에는 다음과 같은 text_row_item.xml 파일이 있습니다.
 
 
-
-`<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+`
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="@dimen/list_item_height"
     android:layout_marginLeft="@dimen/margin_medium"
