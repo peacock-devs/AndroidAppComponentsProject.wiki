@@ -31,7 +31,7 @@ view holder는 view를 감싸고 이 뷰는 RecyclerView가 관리한다.
 레이아웃을 결정한 후에는 Adapter 및 ViewHolder를 구현해야합니다. 이 두 클래스는 함께 작동하여 데이터가 표시되는 방식을 정의합니다. ViewHolder는 목록의 개별 항목에 대한 레이아웃을 포함하는 View를 둘러싼 래퍼입니다. **어댑터는 필요에 따라 ViewHolder 개체를 만들고 이러한 View에 대한 데이터도 설정합니다.** 뷰를 데이터에 연결하는 프로세스를 바인딩이라고합니다. 어댑터를 정의 할 때 세 가지 주요 방법을 재정의해야합니다.
 
 * onCreateViewHolder () : RecyclerView는 새 ViewHolder를 만들어야 할 때마다 이 메서드를 호출합니다. 이 메서드는 ViewHolder 및 관련 뷰를 만들고 초기화하지만 뷰의 내용을 채우지 않습니다. ViewHolder는 아직 특정 데이터에 바인딩되지 않았습니다.
-* onBindViewHolder () : RecyclerView는이 메서드를 호출하여 ViewHolder를 데이터와 연결합니다. 이 메서드는 적절한 데이터를 가져오고 데이터를 사용하여 뷰 홀더의 레이아웃을 채 웁니다. 예를 들어 RecyclerView가 이름 목록을 표시하는 경우 메서드는 목록에서 적절한 이름을 찾아 뷰 홀더의 TextView 위젯을 채울 수 있습니다. * ngetItemCount () : RecyclerView는이 메서드를 호출하여 데이터 세트의 크기를 가져옵니다. 예를 들어 주소록 앱에서 이것은 총 주소 수일 수 있습니다. RecyclerView는이를 사용하여 표시 할 수있는 항목이 더 이상 없을 때를 결정합니다. 
+* onBindViewHolder () : RecyclerView는이 메서드를 호출하여 ViewHolder를 데이터와 연결합니다. 이 메서드는 적절한 데이터를 가져오고 데이터를 사용하여 뷰 홀더의 레이아웃을 채 웁니다. 예를 들어 RecyclerView가 이름 목록을 표시하는 경우 메서드는 목록에서 적절한 이름을 찾아 뷰 홀더의 TextView 위젯을 채울 수 있습니다. * ㅎ* * * getItemCount () : RecyclerView는이 메서드를 호출하여 데이터 세트의 크기를 가져옵니다. 예를 들어 주소록 앱에서 이것은 총 주소 수일 수 있습니다. RecyclerView는이를 사용하여 표시 할 수있는 항목이 더 이상 없을 때를 결정합니다. 
 
 다음은 데이터 목록을 표시하는 중첩 된 ViewHolder가있는 간단한 어댑터의 일반적인 예입니다. 이 경우 RecyclerView는 간단한 텍스트 요소 목록을 표시합니다. 어댑터에는 ViewHolder 요소에 대한 텍스트가 포함 된 문자열 배열이 전달됩니다.
 
