@@ -79,7 +79,7 @@ class CustomAdapter(private val dataSet: Array<String>) :
 각각의 뷰 아이템은 평소와 같이 XML 레이아웃 파일에 정의됩니다. 이 경우 앱에는 다음과 같은 text_row_item.xml 파일이 있습니다.
 
 
-`
+```xml
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="@dimen/list_item_height"
@@ -92,4 +92,5 @@ class CustomAdapter(private val dataSet: Array<String>) :
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/element_text"/>
-</FrameLayout>`
+</FrameLayout>
+```
