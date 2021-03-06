@@ -2,6 +2,8 @@
 
 <img width="701" alt="스크린샷 2021-03-06 오전 3 23 57" src="https://user-images.githubusercontent.com/44129630/110157334-63eb7180-7e2b-11eb-925c-e4fc3fcf5066.png">
 
+안드로이드 5.0부터 생겼으며 여러개의 데이터를 스크롤 가능한 목록으로 보여줌.
+
 ## 사용하는 이유 
 * 기존 ListView와 달리 RecyclerView는 뷰를 재활용함
 * Item을 재활용하여 성능 및 응답성 항상, 배터리 소모 절감  
@@ -17,7 +19,9 @@
     GridLayoutManager 같이 격자 무늬지만 항목의 폭, 높이가 모든 격자마다 동일 할 필요 없음  
 
 ### ViewHolder  
-* Item Layout를 담고있는 View 의 Wrapper
+* Item의 Layout를 담고있는 View 의 Wrapper  
+* RecyclerView.ViewHolder를 상속하여 ViewHolder 정의  
+* 리스트의 각 Item의 요소는 ViewHolder 객체에 의해 정의
 
 ### Adapter  
 * 필요에 따라 내부에서 ViewHolder 객체 생성 가능
@@ -54,5 +58,9 @@
 [https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
 
 
+
+
+
+findViewById  
 
 
