@@ -39,9 +39,19 @@
 ## RecyclerView 활용  
 * [RecyclerView.ItemAnimator 사용](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.ItemAnimator)  
 * [Recyclerview-selection 라이브러리](https://developer.android.com/reference/androidx/recyclerview/selection/package-summary)
+* [DiffUtil](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil)  
+* [Paging Library](https://developer.android.com/topic/libraries/architecture/paging/)  
 
 
 
+***
+[https://developer.android.com/guide/topics/ui/layout/recyclerview](https://developer.android.com/guide/topics/ui/layout/recyclerview)
+
+[https://developer.android.com/guide/topics/ui/layout/recyclerview-custom](https://developer.android.com/guide/topics/ui/layout/recyclerview-custom)
+
+[https://developer.android.com/jetpack/androidx/releases/recyclerview](https://developer.android.com/jetpack/androidx/releases/recyclerview)
+
+[https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)
 
 
 
