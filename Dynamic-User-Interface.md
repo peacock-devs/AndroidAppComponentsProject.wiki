@@ -34,7 +34,34 @@ As the name implies, RecyclerView recycles those individual elements. When an it
 ### ViewHolder  
 * Item의 Layout를 담고있는 View 의 Wrapper  
 * RecyclerView.ViewHolder를 상속하여 ViewHolder 정의  
-* 리스트의 각 Item의 요소는 ViewHolder 객체에 의해 정의
+* 리스트의 각 Item의 요소는 ViewHolder 객체에 의해 정의  
+
+```kotlin
+class MyViewHolder(view: View): RecyclerView.ViewHolder(view) {
+    var textField = view.chat_title
+}
+
+class ViewHolder private constructor(val binding: ItemProdMypageBinding, private val viewModel: MyProfileViewModel) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(item: UserProdData) {
+            binding.item = item
+            binding.viewModel = viewModel
+            binding.executePendingBindings()
+        }
+
+        companion object {
+            fun from(parent: ViewGroup, viewModel: MyProfileViewModel) : ViewHolder {
+                return ViewHolder(
+                    ItemProdMypageBinding.inflate(
+                        LayoutInflater.from(parent.context), parent, false
+                    ),
+                    viewModel
+                )
+	          }
+	      }
+  }
+```
+- MyViewHolder가 **textField를 가지고 있음**을 기억하자. **스크롤을 내릴 때 마다 이 부분에 데이터만 바꿔주면 뷰 객체는 그대로이면서 데이터만 바뀌게 되는 것**이다.
+
 
 ### Adapter  
 * 필요에 따라 내부에서 ViewHolder 객체 생성 가능
@@ -46,12 +73,42 @@ As the name implies, RecyclerView recycles those individual elements. When an it
   새로운 ViewHoler 생성되야 될때마다 호출  
   ViewHolder 생성 및 초기화  
   Item View와 ViewHolder 연결, Data와 연결되어 있지는 않음  
+  ex) 전체 리스트 목록이 딱 10개라면, 위아래 버퍼를 생각해서 13-15개 정도의 뷰 객체가 생성된다. 
+      정확하게 말하자면 뷰 객체를 담고 있는 ViewHolder가 생성되는 것이다. 
+     그래서 onCreateViewHolder함수는 딱 13-15번 정도만 호출되고 더 이상 호출되지 않는다
+
 
   2. onBindViewHolder()  
   ViewHolder와 Data를 연결  
 
   3. getItemCount()  
   리스트에 표현 가능한 아이템 데이터의 총 수  
+
+```kotlin
+class MyApdater(private var datas: Array<String>) : RecyclerView.Adapter<MyViewHolder>() {
+
+    // ViewHolder 객체 생성
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item, parent, false)
+        Log.d("tag1" , "onCreateViewHolder")
+        return MyViewHolder(view)
+    }
+
+    // 제일 먼저 호출 됨
+    override fun getItemCount(): Int {
+        return datas.size
+    }
+
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        Log.d("tag1" , "onBind")
+        holder.textField.text = datas[position]
+    }
+}
+
+class MyViewHolder(view: View): RecyclerView.ViewHolder(view) {
+    var textField = view.chat_title
+}
+```
 
 ## RecyclerView 활용  
    #### 리스트 내에 서로 다른 뷰 타입을 가질 때 (ex. Header, Footer) 
