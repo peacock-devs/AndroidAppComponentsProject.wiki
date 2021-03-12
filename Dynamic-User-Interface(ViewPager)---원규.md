@@ -93,5 +93,4 @@ import androidx.fragment.app.Fragment
         }
     }
 ```
-# PageTransformer를 사용하여 애니메이션 맞춤설정
 
