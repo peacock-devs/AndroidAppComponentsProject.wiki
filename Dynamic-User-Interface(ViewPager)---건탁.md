@@ -42,6 +42,7 @@ RecyclerView안에 ViewPager사용시 버벅거림 문제 발생[(참고)](https
 
 
 ***
+https://developer.android.com/reference/androidx/viewpager/widget/PagerAdapter#instantiateItem(android.view.ViewGroup,%20int)
 https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2  
 https://medium.com/google-developer-experts/exploring-the-view-pager-2-86dbce06ff71  
 https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter#onViewRecycled(VH)  
