@@ -1,13 +1,12 @@
 # ViewPager  
-화면 슬라이드로서 하나의 전체화면에서 다른 전체화면으로 전환한다. 
-
-`ViewPager2는 ViewPager 라이브러리의 개선된 버전으로, 향상된 기능을 제공하며 ViewPager 사용 시 발생하는 일반적인 문제를 해결합니다.`
-ViewPager2 객체는 화면 슬라이드에 자동으로 애니메이션을 적용할 수 있다. 
-
-- RTL(오른쪽에서 왼쪽) 레이아웃 지원
-- 수직 방향 지원
-- 안정적인 **`Fragment`** 지원(기본 **`Fragment`** 컬렉션 변경사항 처리 포함)
-- 데이터 세트 변경 애니메이션(**`DiffUtil`** 지원 포함)
+화면 슬라이드로서 하나의 전체화면에서 다른 전체화면으로 전환한다.  
+ViewPager2는 ViewPager 라이브러리의 개선된 버전으로, 향상된 기능을 제공하며 ViewPager 사용 시 발생하는 일반적인 문제를 해결합니다.  
+<br>
+ViewPager2 사용 이점  
+  - RTL(오른쪽에서 왼쪽) 레이아웃 지원
+  - 수직 방향 지원
+  - 안정적인 **`Fragment`** 지원(기본 **`Fragment`** 컬렉션 변경사항 처리 포함)
+  - 데이터 세트 변경 애니메이션(**`DiffUtil`** 지원 포함)
 
 ## ViewPager2 
 <img width="400" alt="스크린샷 2021-03-13 오전 9 38 22" src="https://user-images.githubusercontent.com/44129630/111012577-dcc86b80-83df-11eb-876f-406ae7e11851.png">  
