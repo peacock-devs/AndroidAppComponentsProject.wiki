@@ -1,5 +1,7 @@
 # ViewPager
 
+RecyclerView안에 ViewPager사용시 버벅거림 문제 발생[(참고)](https://blog.gangnamunni.com/post/viewpager2/)
+→ ViewPager는 PagerAdapter 기반으로 구성되어있는데 스크롤을 진행할 때 마다 instantiateItem() 와 destroyItem() 메서드가 호출되기 때문에 스크롤 할 때 버벅거리는 현상  
 
 
 ## ViewPager2 
