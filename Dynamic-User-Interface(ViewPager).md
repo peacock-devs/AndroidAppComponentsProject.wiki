@@ -1,6 +1,6 @@
 # ViewPager  
 화면 슬라이드로서 하나의 전체화면에서 다른 전체화면으로 전환한다.  
-ViewPager2는 ViewPager 라이브러리의 개선된 버전으로, 향상된 기능을 제공하며 ViewPager 사용 시 발생하는 일반적인 문제를 해결합니다.  
+ViewPager2는 ViewPager 라이브러리의 개선된 버전으로, 향상된 기능을 제공하며 ViewPager 사용 시 발생하는 일반적인 문제를 해결한다.    
 <br>
 ViewPager2 사용 이점  
   - RTL(오른쪽에서 왼쪽) 레이아웃 지원
@@ -55,7 +55,7 @@ ViewPager2 사용 이점
 
 
 * 프래그먼트 만들기
-프래그먼트 onCreateView() 메서드에서 방금 만든 레이아웃을 반환하는 Fragment 클래스를 만듭니다. 그러면 사용자에게 표시할 새 페이지가 필요할 때마다 상위 활동에서 이 프래그먼트의 인스턴스를 만들 수 있습니다.
+프래그먼트 onCreateView() 메서드에서 방금 만든 레이아웃을 반환하는 Fragment 클래스 생성후 사용자에게 표시할 새 페이지가 필요할 때마다 상위 활동에서 이 프래그먼트의 인스턴스를 만들 수 있음.  
 ```kotlin
 import androidx.fragment.app.Fragment
 
@@ -71,9 +71,10 @@ import androidx.fragment.app.Fragment
 
 * ViewPager2 추가
 
-* 콘텐츠 뷰를 ViewPager2가 있는 레이아웃으로 설정합니다.
-* FragmentStateAdapter 추상 클래스를 확장하는 클래스를 만들고 createFragment() 메서드를 구현하여 ScreenSlidePageFragment의 인스턴스를 새 페이지로 제공합니다. 페이저 어댑터는 어댑터에서 만들 페이지 수(예에서는 5개)를 반환하는 getItemCount() 메서드도 구현해야 합니다.
-* FragmentStateAdapter를 ViewPager2 객체에 연결합니다.
+* 콘텐츠 뷰를 ViewPager2가 있는 레이아웃으로 설정  
+* FragmentStateAdapter 추상 클래스를 확장하는 클래스를 만들고 createFragment() 메서드를 구현하여 ScreenSlidePageFragment의 인스턴스를 새 페이지로 제공해야함.  
+  페이저 어댑터는 어댑터에서 만들 페이지 수(예에서는 5개)를 반환하는 getItemCount() 메서드도 구현해야함.  
+* FragmentStateAdapter를 ViewPager2 객체에 연결  
 
 ```kotlin
     import androidx.fragment.app.Fragment
