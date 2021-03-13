@@ -134,7 +134,7 @@ import androidx.fragment.app.Fragment
 
 
 ***
-https://developer.android.com/training/animation/vp2-migration
+* https://developer.android.com/training/animation/vp2-migration
 * https://developer.android.com/jetpack/androidx/releases/viewpager2  
 * https://github.com/android/views-widgets-samples/tree/master/ViewPager2  
 * https://developer.android.com/reference/androidx/viewpager2/widget/ViewPager2  
