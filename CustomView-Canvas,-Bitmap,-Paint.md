@@ -62,8 +62,9 @@ val canvas = Canvas(bitmap)
 # 하드웨어 렌더링이란?    
 하드웨어 렌더링은 GPU를 사용하여 뷰를 그리는것  
 [하드웨어가속(hardware acceleration)](https://developer.android.com/guide/topics/graphics/hardware-accel.html)을 켜면 GPU를 사용하여 뷰를 그리는것이고, 끄면 GPU 사용 하지 않고 CPU를 사용하여 뷰를 그리는것  
+(API 14이상인 경우 하드웨어 가속은 기본적으로 활성화되어있음)  
 
-4가지 레벨에서 설정가능  
+**4가지 레벨에서 설정가능**  
 * Application
 * Activity
 * Window
@@ -71,7 +72,6 @@ val canvas = Canvas(bitmap)
 
 [사용방법참고](https://developer.android.com/guide/topics/graphics/hardware-accel.html#controlling)
 
-
-API 14이상인 경우 하드웨어 가속은 기본적으로 활성화되어있음  
 갤럭시 S10 5G 기기에서 Canvas를 사용하여 CPU, GPU 사용량 확인 테스트  
+
 
