@@ -1,0 +1,1 @@
+UI Resources(Drawables, String, Styles) - 원규
