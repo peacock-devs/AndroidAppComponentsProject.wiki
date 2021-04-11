@@ -72,6 +72,35 @@ val canvas = Canvas(bitmap)
 
 [사용방법참고](https://developer.android.com/guide/topics/graphics/hardware-accel.html#controlling)
 
-갤럭시 S10 5G 기기에서 Canvas를 사용하여 CPU, GPU 사용량 확인 테스트  
+
+### 하드웨어가속 on/off 테스트
+* 명제 : 하드웨어가속 on/off 에 따라 뷰를 렌더링할 때 GPU 사용여부가 달라질 것이다. 즉, 하드웨어 가속을 끄면 GPU를 사용하지 않을 것이다.
+* 확인 방법 : 기기의 개발자 속성 내 `GPU WATCH`(앱의 GPU 사용량을 위젯을 통해 확인할 수 있는) 기능을 통해 GPU 사용량 확인. GPU를 사용하지 않으면 GPU WATCH 위젯이 상단에 뜨지 않음. 
+* 테스트 시나리오 : 아래 2개의 액티비티를 가진 앱에서 2번째 액티비티의 하드웨어가속 속성을 on/off 해보며 GPU 사용량을 확인해본다.
+    * 1. 2개의 버튼이 포함된 메인 액티비티
+    * 2. 펜으로 캔버스 위에 그림을 그릴 수 있는 그림 메모장 액티비티 
+* 사용 기기 : 갤럭시 S10 5G (Android 10)
+
+#### on
+`<activity android:name=".DrawingActivity" android:hardwareAccelerated="true">`
+
+결과 : 2번째 액티비티(그림 메모장)에서, 펜으로 선을 그릴 때마다 GPU 사용량이 늘어나는 것을 확인.
+
+![하드웨어가속켠것](https://user-images.githubusercontent.com/24906264/114288528-c0395500-9aab-11eb-8689-544699358b2f.gif)
+
+#### off
+`<activity android:name=".DrawingActivity" android:hardwareAccelerated="false">`
+
+결과 : 2번째 액티비티(그림 메모장)에서, GPU를 사용하지 않아 GPU WATCH 위젯이 뜨지 않음. 
+
+![하드웨어가속끈것](https://user-images.githubusercontent.com/24906264/114288511-8a946c00-9aab-11eb-87a9-4247b0992735.gif)
+
+#### 결론 : 하드웨어가속 on/off 에 따라 뷰를 렌더링할 때 GPU 사용여부가 달라진다.  
+<br>
+
+***
 
 
+# Reference
+* https://medium.com/over-engineering/getting-started-with-drawing-on-the-android-canvas-621cf512f4c7
+* https://developer.android.com/guide/topics/graphics/hardware-accel.html
