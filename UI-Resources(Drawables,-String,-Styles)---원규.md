@@ -1,10 +1,46 @@
 # Drawable?
-드로어블 리소스는 화면에 그릴 수 있으며 getDrawable(int)와 같은 API를 사용하여 가져오거나 android:drawable 및 android:icon과 같은 특성을 사용하여 다른 XML 리소스에 적용할 수 있는 그래픽에 대한 일반적인 개념입니다. 다음과 같이 여러 다양한 유형의 드로어블이 있습니다.
+<img width="1307" alt="스크린샷 2021-05-01 오전 9 13 10" src="https://user-images.githubusercontent.com/44129630/116764856-74038400-aa5d-11eb-8ca7-28300896f12b.png">
+
+"그릴 수 있는 것"에 대한 일반적인 추상화  
+View와 달리 이벤트를 받거나 사용자와 상호 작용할 수있는 기능이 없음   
+
+Drawable은 클라이언트가 그려지는 것과 상호 작용할 수있는 다양한 일반 메커니즘을 제공  
+setBound(Rect)
+getPadding(Rect)
+setState(int[])
+setCallback(Drawable.Callback을 통한 애니메이션 작동  
+
+드로어블 리소스는 화면에 그릴 수 있으며 getDrawable(int)와 같은 API를 사용하여 가져오거나 
+android:drawable 및 android:icon과 같은 특성을 사용하여 
+다른 XML 리소스에 적용할 수 있는 그래픽에 대한 일반적인 개념
+다음과 같이 여러 다양한 유형의 드로어블  
+
+### Drawables의 형식  
+* Bitmap: PNG or JPEG  
+* Nine Patch: PNG의 확장 포맷. 이것을 어떻게 늘릴것이고 어떻게 둘것인지에 대해서 명시  
+* Vector: XML 파일에 색, 점, 선 및 곡선의 집합으로 정의 된 드로어 블/확대 시 깨짐 현상 없음  
+* Shape:  기본 비트 맵 대신 간단한 그리기 명령을 포함하여 경우에 따라 크기를 더 잘 조정할 수 있음  
+* Layers: 여러 개의 기본 드로어 블을 서로 위에 그리는 복합 Drawable  
+* States: 상태에 따라 Drawable 세트 중 하나를 선택하는 복합 Drawable  
+* Levels: 레벨에 따라 Drawable 세트 중 하나를 선택하는 복합 Drawable  
+* Scale: 현재 수준에 따라 전체 크기가 수정되는 단일 하위 Drawable이있는 복합 Drawable  
 
 # 비트맵
 비트맵 이미지. Android는 .png(권장), .jpg(허용), .gif(권장 안 함) 등 세 가지 형식의 비트맵 파일을 지원합니다.
-파일 이름을 리소스 ID로 사용하여 비트맵 파일을 직접 참조하거나 XML에 별칭 리소스 ID를 생성할 수 있습니다.
-참고: 비트맵 파일은 빌드 프로세스 과정에서 aapt 도구에 의해 무손실 이미지 압축을 사용하여 자동으로 최적화될 수 있습니다. 예를 들어, 256색을 초과하는 색상을 필요로 하지 않는 트루 컬러 PNG는 색상 팔레트를 사용하여 8비트 PNG로 변환될 수 있습니다. 이 경우 품질은 동일하지만 더 적은 메모리를 필요로 하는 이미지가 생성됩니다. 따라서 빌드 과정에서 이 디렉토리에 위치한 이미지 바이너리가 변경될 수 있다는 점에 유의해야 합니다. 이미지를 비트맵으로 변환하기 위해 비트 스트림으로 읽으려는 경우 이미지를 res/raw/ 폴더에 대신 저장하십시오. 이 폴더에서는 이미지가 최적화되지 않습니다.
+파일 이름을 리소스 ID로 사용하여 비트맵 파일을 직접 참조하거나 XML에 별칭 리소스 ID를 생성할 수 있습니다.  
+
+**참고:**  프로젝트의 각 고유 리소스는 인스턴스화하는 개체 수에 관계없이 하나의 상태 만 유지할 수 있음. 
+예를 들어 Drawable 동일한 이미지 리소스에서 두 개체 를 인스턴스화하고 한 개체의 속성 (예 : 알파)을 변경하면 다른 개체에도 영향을 줌
+이미지 리소스의 여러 인스턴스를 처리 할 때 Drawable객체를 직접 변환하는 대신 트윈 애니메이션을 수행해야함  
+
+빌드 과정에서 aapt tool는 res/drawable/ 디렉토리 에있는 이미지 리소스를 무손실 이미지 압축을 통해 자동으로 최적화함  
+예를 들어, true 컬러 PNG는 256 컬러 이상을 요구하지 않으므로 색상 팔레트를 사용하여 8-bit PNG로 변환 할수 있음    
+동일한 품질의 이미지가 생성되지만 메모리가 덜 필요  
+결과적으로이 디렉토리에있는 이미지 바이너리는 빌드시 변경 될 수 있음  
+만약 이미지를 bitstream으로 읽어들어 bitmap으로 변환할 것이라면 이미지를 aapt tool이 수정 하지 않는 res/raw/에 두어야함   
+  
+Note: Image resources placed in the res/drawable/ directory may be automatically optimized with lossless image compression by the aapt tool during the build process. For example, a true-color PNG that doesn't require more than 256 colors may be converted to an 8-bit PNG with a color palette. This results in an image of equal quality but which requires less memory. As a result, the image binaries placed in this directory can change at build time. If you plan on reading an image as a bitstream in order to convert it to a bitmap, put your images in the res/raw/ folder instead, where the aapt tool doesn't modify them.   
+
 
 ## 비트맵 파일
 비트맵 파일은 .png, .jpg 또는 .gif 파일입니다. Android는 res/drawable/ 디렉토리에 이러한 파일을 저장할 때 이들 파일 모두에 대해 Drawable 리소스를 생성합니다.
@@ -43,7 +79,7 @@ val drawable: Drawable? = ResourcesCompat.getDrawable(resources, R.drawable.myim
 ## XML 비트맵
 비트맵 파일을 가리키는 xml로 정의된 리소스입니다. raw 비트맵 파일의 별칭 효과가 있습니다. xml은 추가적인 프로퍼티를 설정해서 비트맵에 dithering과 tiling을 할 수 있습니다.
 
-## 나인패치
+## [NinePatch Drawable](https://developer.android.com/guide/topics/graphics/drawables#nine-patch)
 NinePatchDrawable 그래픽은 뷰의 배경으로 사용할 수있는 확장 가능한 비트 맵 이미지입니다.
 Android는 뷰의 콘텐츠에 맞게 그래픽 크기를 자동으로 조정합니다. NinePatch 이미지의 사용 예는 표준 Android 버튼에 사용되는 배경입니다. 버튼은 다양한 길이의 문자열을 수용 할 수 있도록 늘어나야합니다. NinePatch 그래픽은 추가 1 픽셀 테두리가 포함 된 표준 PNG 이미지입니다. 9.png 확장자로 res에 저장해야합니다.
 
@@ -116,6 +152,28 @@ TransitionDrawable은 두 개의 드로어블 리소스 간을 크로스 페이�
         android:dashGap="integer" />
 </shape>
 ```
+
+### [Custom Drawable](https://developer.android.com/guide/topics/graphics/drawables#Custom)
+custom drawings을 만들려면 Drawable클래스 (또는 해당 하위 클래스) 를 확장  
+구현에 가장 중요한것은 draw(Canvas)  -- 그리는데 필요한 Canvas객체를 제공  
+
+Drawable에서 추상 메서드 구현 및 Drawable#draw(Canvas)의 콘텐츠를 그리는 메서드 재정의 해야함  
+API 24 부터 custom drawables 클래스를 XML에서 사용 가능  
+
+* 정규화 된 클래스 이름을 XML 요소 이름으로 사용  
+` <com.myapp.MyCustomDrawable xmlns:android="http://schemas.android.com/apk/res/android"
+     android:color="#ffff0000" />`   
+
+* Drawable을 XML 요소 이름으로 사용 하고 클래스 속성 에서 정규화 된 클래스 이름을 지정  
+`<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+     class="com.myapp.MyTopLevelClass$InnerCustomDrawable"
+     android:color="#ffff0000" />
+ `
+
+### [이미지로부터 색 추출](https://developer.android.com/guide/topics/graphics/drawables#ColorExtract)
+[Palette API](https://developer.android.com/training/material/palette-colors) 를 사용하여 색 추출    
+
+### [Drawables에 색조 추가](https://developer.android.com/guide/topics/graphics/drawables#DrawableTint) 
 
 # 문자열
 res/values/strings.xml에 저장된 XML 파일:
@@ -199,6 +257,8 @@ Android에서 스타일 및 테마를 사용하면 웹 디자인의 스타일시
 7.TextView의 TextAppearance 설정과 같이 특정 뷰에 고유한 스타일 지정 적용
 
 # 참고
+https://developer.android.com/reference/android/graphics/drawable/Drawable
+https://developer.android.com/guide/topics/graphics/drawables
 https://medium.com/androiddevelopers/android-styling-themes-vs-styles-ebe05f917578
 https://medium.com/androiddevelopers/android-styling-common-theme-attributes-8f7c50c9eaba
 https://medium.com/androiddevelopers/android-styling-prefer-theme-attributes-412caa748774
