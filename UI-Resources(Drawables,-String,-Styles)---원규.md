@@ -75,4 +75,130 @@ TransitionDrawable은 두 개의 드로어블 리소스 간을 크로스 페이�
 ## 스케일 조정 드로어블
 현재 레벨을 기준으로 다른 드로어블의 크기를 변경하는, XML에 정의된 드로어블입니다.
 
+## shape 드로어블
+색상과 그라데이션을 포함하여 기하학적 모양을 정의하는 XML 파일. GradientDrawable을 생성합니다.
 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<shape
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape=["rectangle" | "oval" | "line" | "ring"] >
+    <corners
+        android:radius="integer"
+        android:topLeftRadius="integer"
+        android:topRightRadius="integer"
+        android:bottomLeftRadius="integer"
+        android:bottomRightRadius="integer" />
+    <gradient
+        android:angle="integer"
+        android:centerX="float"
+        android:centerY="float"
+        android:centerColor="integer"
+        android:endColor="color"
+        android:gradientRadius="integer"
+        android:startColor="color"
+        android:type=["linear" | "radial" | "sweep"]
+        android:useLevel=["true" | "false"] />
+    <padding
+        android:left="integer"
+        android:top="integer"
+        android:right="integer"
+        android:bottom="integer" />
+    <size
+        android:width="integer"
+        android:height="integer" />
+    <solid
+        android:color="color" />
+    <stroke
+        android:width="integer"
+        android:color="color"
+        android:dashWidth="integer"
+        android:dashGap="integer" />
+</shape>
+```
+
+# 문자열
+res/values/strings.xml에 저장된 XML 파일:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hello">Hello!</string>
+</resources>
+```
+```xml
+<TextView
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/hello" />
+```
+다음 애플리케이션 코드는 문자열을 검색합니다.
+```kotlin
+val string: String = getString(R.string.hello)
+```
+
+## 문자열 배열
+res/values/strings.xml에 저장된 XML 파일:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="planets_array">
+        <item>Mercury</item>
+        <item>Venus</item>
+        <item>Earth</item>
+        <item>Mars</item>
+    </string-array>
+</resources>
+```
+다음 애플리케이션 코드는 문자열 배열을 검색합니다.
+
+```kotlin
+val array: Array = resources.getStringArray(R.array.planets_array)
+```
+
+# 스타일 리소스 bookmark_border
+스타일 리소스는 UI의 형식과 스타일을 정의합니다. 스타일은 개별 View(레이아웃 파일 내에서) 또는 전체 Activity 또는 애플리케이션(manifest 파일 내에서)에 적용될 수 있습니다.
+스타일을 만들고 적용하는 방법에 관한 자세한 내용은 스타일 및 테마를 참조하세요.
+
+참고: 스타일은 name 속성(XML 파일 이름 아님)에서 제공하는 값을 사용하여 참조되는 단순한 리소스입니다. 따라서 하나의 XML 파일에서 하나의 <resources> 요소 아래 스타일 리소스를 다른 단순 리소스와 결합할 수 있습니다.
+
+스타일의 XML 파일(res/values/에 저장됨)의 내용은 다음과 같습니다.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+    <resources>
+        <style name="CustomText" parent="@style/Text">
+            <item name="android:textSize">20sp</item>
+            <item name="android:textColor">#008</item>
+        </style>
+    </resources>
+```
+
+스타일을 TextView에 적용하는 XML 파일(res/layout/에 저장됨)의 내용은 다음과 같습니다.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+    <EditText
+        style="@style/CustomText"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="Hello, World!" />
+
+```
+Android에서 스타일 및 테마를 사용하면 웹 디자인의 스타일시트와 유사하게 앱 디자인의 세부사항을 UI 구조 및 동작과 분리할 수 있습니다.
+스타일은 단일 View의 모양을 지정하는 속성의 모음입니다. 스타일을 통해 글꼴 색상, 글꼴 크기, 배경 색상 등과 같은 속성을 지정할 수 있습니다.
+테마는 개별 뷰뿐만 아니라 앱, 활동 또는 뷰 계층 구조에 전체적으로 적용되는 속성 모음입니다. 테마를 적용하면 뷰에서 지원하는 각 테마 속성이 앱 또는 활동의 모든 뷰에 적용됩니다. 또한 테마를 통해 상태 표시줄 및 창 배경과 같이 뷰가 아닌 요소에도 스타일을 적용할 수 있습니다.
+또한 스타일과 다르게 cascade를 지원합니다.
+스타일 및 테마는 res/values/의 스타일 리소스 파일(일반적으로 이름은 styles.xml임)에서 선언됩니다.
+
+## 스타일 적용 우선순위
+1. 텍스트 범위를 통해 문자 또는 단락 수준의 스타일 지정을 TextView 파생 클래스에 적용
+2. 프로그래매틱 방식으로 속성 적용
+3. 뷰에 직접 개별 속성 적용
+4. 뷰에 스타일 적용
+5. 기본 스타일 지정
+6. 뷰 컬렉션, 활동 또는 앱 전체에 테마 적용
+7.TextView의 TextAppearance 설정과 같이 특정 뷰에 고유한 스타일 지정 적용
+
+https://medium.com/androiddevelopers/android-styling-themes-vs-styles-ebe05f917578
+https://medium.com/androiddevelopers/android-styling-common-theme-attributes-8f7c50c9eaba
+https://medium.com/androiddevelopers/android-styling-prefer-theme-attributes-412caa748774
+https://medium.com/androiddevelopers/android-styling-themes-overlay-1ffd57745207
