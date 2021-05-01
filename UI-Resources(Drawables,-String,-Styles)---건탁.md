@@ -87,6 +87,9 @@ custom drawings을 만들려면 Drawable클래스 (또는 해당 하위 클래�
 구현에 가장 중요한것은 draw(Canvas)  -- 그리는데 필요한 Canvas객체를 제공  
 
 
+### [Drawables에 색조 추가](https://developer.android.com/guide/topics/graphics/drawables#DrawableTint) 
+
+### [이미지로부터 색 추출](https://developer.android.com/guide/topics/graphics/drawables#ColorExtract)
 
 
 ***
