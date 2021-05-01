@@ -42,10 +42,35 @@ API 24 부터 custom drawables 클래스를 XML에서 사용 가능
 
 
 ### Drawable 인스턴스화 하는 방법  
-  * 프로젝트에 저장된 이미지 리소스 (비트 맵 파일)를 확장  
-  * 드로어 블 속성을 정의하는 XML 리소스를 확장   
+  1. 프로젝트에 저장된 이미지 리소스 (비트 맵 파일)를 확장  
+  2. 드로어 블 속성을 정의하는 XML 리소스를 확장   
 
 (관련 색상 정보와 함께 점, 선 및 곡선 세트로 이미지를 정의하는 [Vector Drawable](https://developer.android.com/guide/topics/graphics/vector-drawable-resources)을 사용하는 것이 좋음)  
+
+**리소스 이미지에서 드로어 블 만들기**  
+https://developer.android.com/guide/topics/graphics/drawables#drawables-from-images  
+프로젝트 리소스에서 이미지 파일을 참조하여 앱에 그래픽을 추가 가능  
+지원되는 파일 형식은 PNG (권장), JPG (허용됨) 및 GIF (권장되지 않음)  
+
+참고 : 프로젝트의 각 고유 리소스는 인스턴스화하는 개체 수에 관계없이 하나의 상태 만 유지할 수 있음. 
+예를 들어 Drawable 동일한 이미지 리소스에서 두 개체 를 인스턴스화하고 한 개체의 속성 (예 : 알파)을 변경하면 다른 개체에도 영향을 줌
+이미지 리소스의 여러 인스턴스를 처리 할 때 Drawable객체를 직접 변환하는 대신 트윈 애니메이션을 수행해야함  
+
+빌드 과정에서 aapt tool는 res/drawable/ 디렉토리 에있는 이미지 리소스를 무손실 이미지 압축을 통해 자동으로 최적화함  
+예를 들어, true 컬러 PNG는 256 컬러 이상을 요구하지 않으므로 색상 팔레트를 사용하여 8-bit PNG로 변환 할수 있음    
+동일한 품질의 이미지가 생성되지만 메모리가 덜 필요  
+결과적으로이 디렉토리에있는 이미지 바이너리는 빌드시 변경 될 수 있음  
+만약 이미지를 bitstream으로 읽어들어 bitmap으로 변환할 것이라면 이미지를 aapt tool이 수정 하지 않는 res/raw/에 두어야함 
+
+Note: Image resources placed in the res/drawable/ directory may be automatically optimized with lossless image compression by the aapt tool during the build process. For example, a true-color PNG that doesn't require more than 256 colors may be converted to an 8-bit PNG with a color palette. This results in an image of equal quality but which requires less memory. As a result, the image binaries placed in this directory can change at build time. If you plan on reading an image as a bitstream in order to convert it to a bitmap, put your images in the res/raw/ folder instead, where the aapt tool doesn't modify them.  
+
+
+**XML 리소스에서 드로어 블 만들기**  
+https://developer.android.com/guide/topics/graphics/drawables#drawables-from-xml  
+Drawable 처음에 코드 나 사용자 상호 작용에 의해 정의 된 변수에 종속되지 않는 만들려 는 개체 가있는 경우 DrawableXML에서 를 정의 하는 것이 좋음  
+
+
+
 
 
 ***
