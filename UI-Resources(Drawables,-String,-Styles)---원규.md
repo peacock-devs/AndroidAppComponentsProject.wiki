@@ -198,6 +198,7 @@ Android에서 스타일 및 테마를 사용하면 웹 디자인의 스타일시
 6. 뷰 컬렉션, 활동 또는 앱 전체에 테마 적용
 7.TextView의 TextAppearance 설정과 같이 특정 뷰에 고유한 스타일 지정 적용
 
+# 참고
 https://medium.com/androiddevelopers/android-styling-themes-vs-styles-ebe05f917578
 https://medium.com/androiddevelopers/android-styling-common-theme-attributes-8f7c50c9eaba
 https://medium.com/androiddevelopers/android-styling-prefer-theme-attributes-412caa748774
