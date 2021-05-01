@@ -71,13 +71,24 @@ Drawable 처음에 코드 나 사용자 상호 작용에 의해 정의 된 변�
 
 
 ### [Shape Drawables](https://developer.android.com/guide/topics/graphics/drawables#shape-drawable)  
+이차원 그래픽을 그리려 할 때 좋은 옵션임  
+프로그래밍 방식으로 ShapeDrawable개체에 기본 도형을 그리고 앱에 필요한 스타일을 적용 할 수 있음  
+예를 들어 ShapeDrawable객체를 사용하여 뷰의 setBackgroundDrawable()메서드 에 전달하여 뷰의 배경을 설정할 수 있음  
+모양을 자체 사용자 정의보기로 그리고 앱의 레이아웃에 추가 가능  
 
 
+### [NinePatch Drawable](https://developer.android.com/guide/topics/graphics/drawables#nine-patch)
+
+NinePatchDrawables 그래픽은 뷰의 배경으로 사용할 수 있는 신축성 비트 맵 이미지  
+Android는 보기의 콘텐츠에 맞게 그래픽 크기를 자동으로 조정  
+
+### [Custom Drawable](https://developer.android.com/guide/topics/graphics/drawables#Custom)
+custom drawings을 만들려면 Drawable클래스 (또는 해당 하위 클래스) 를 확장  
+구현에 가장 중요한것은 draw(Canvas)  -- 그리는데 필요한 Canvas객체를 제공  
 
 
-https://developer.android.com/guide/topics/graphics/drawables#shape-drawable
 
 
 ***
-
 https://developer.android.com/reference/android/graphics/drawable/Drawable
+https://developer.android.com/guide/topics/graphics/drawables
