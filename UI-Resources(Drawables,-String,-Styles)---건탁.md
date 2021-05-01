@@ -89,7 +89,7 @@ custom drawings을 만들려면 Drawable클래스 (또는 해당 하위 클래�
 
 ### [Drawables에 색조 추가](https://developer.android.com/guide/topics/graphics/drawables#DrawableTint) 
 
-### [이미지로부터 색 추출](https://developer.android.com/guide/topics/graphics/drawables#ColorExtract)
+### [이미지로부터 색 추출](https://developer.android.com/guide/topics/graphics/drawables#ColorExtract)[https://developer.android.com/training/material/palette-colors](Palette API)를 사용하여 색 추출    
 
 
 ***
