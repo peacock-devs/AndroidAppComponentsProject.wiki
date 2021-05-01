@@ -1,6 +1,10 @@
 UI Resources(Drawables, String, Styles) - 건탁
 
 # Drawable  
+
+<img width="1307" alt="스크린샷 2021-05-01 오전 9 13 10" src="https://user-images.githubusercontent.com/44129630/116764856-74038400-aa5d-11eb-8ca7-28300896f12b.png">
+
+
 "그릴 수 있는 것"에 대한 일반적인 추상화  
 View와 달리 이벤트를 받거나 사용자와 상호 작용할 수있는 기능이 없음  
 
