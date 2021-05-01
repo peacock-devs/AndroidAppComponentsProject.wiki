@@ -47,7 +47,7 @@ API 24 부터 custom drawables 클래스를 XML에서 사용 가능
 
 (관련 색상 정보와 함께 점, 선 및 곡선 세트로 이미지를 정의하는 [Vector Drawable](https://developer.android.com/guide/topics/graphics/vector-drawable-resources)을 사용하는 것이 좋음)  
 
-**리소스 이미지에서 드로어 블 만들기**  
+### 리소스 이미지에서 드로어 블 만들기  
 https://developer.android.com/guide/topics/graphics/drawables#drawables-from-images  
 프로젝트 리소스에서 이미지 파일을 참조하여 앱에 그래픽을 추가 가능  
 지원되는 파일 형식은 PNG (권장), JPG (허용됨) 및 GIF (권장되지 않음)  
@@ -65,12 +65,17 @@ https://developer.android.com/guide/topics/graphics/drawables#drawables-from-ima
 Note: Image resources placed in the res/drawable/ directory may be automatically optimized with lossless image compression by the aapt tool during the build process. For example, a true-color PNG that doesn't require more than 256 colors may be converted to an 8-bit PNG with a color palette. This results in an image of equal quality but which requires less memory. As a result, the image binaries placed in this directory can change at build time. If you plan on reading an image as a bitstream in order to convert it to a bitmap, put your images in the res/raw/ folder instead, where the aapt tool doesn't modify them.  
 
 
-**XML 리소스에서 드로어 블 만들기**  
+### XML 리소스에서 드로어 블 만들기  
 https://developer.android.com/guide/topics/graphics/drawables#drawables-from-xml  
 Drawable 처음에 코드 나 사용자 상호 작용에 의해 정의 된 변수에 종속되지 않는 만들려 는 개체 가있는 경우 DrawableXML에서 를 정의 하는 것이 좋음  
 
 
+### [Shape Drawables](https://developer.android.com/guide/topics/graphics/drawables#shape-drawable)  
 
+
+
+
+https://developer.android.com/guide/topics/graphics/drawables#shape-drawable
 
 
 ***
