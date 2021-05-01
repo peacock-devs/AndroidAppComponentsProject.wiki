@@ -1,1 +1,0 @@
-CustomView-Canvas, Bitmap, Paint (건탁)
