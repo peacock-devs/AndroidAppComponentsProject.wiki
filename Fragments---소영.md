@@ -1,13 +1,19 @@
 <br/>
 
+## 개념 및 정의  
+
+### Fragment란?
+Fragment는 FragmentActivity 내의 어떤 동작 또는 사용자 인터페이스의 일부를 나타낸다. 여러 개의 프래그먼트를 하나의 액티비티에 결합하여 창이 여러 개인 UI를 빌드할 수 있으며, 하나의 프래그먼트를 여러 액티비티에서 재사용할 수 있다. 프래그먼트는 액티비티의 모듈식 섹션이라고 생각하면 된다. 이는 자체적인 수명 주기를 가지고, 자체 입력 이벤트를 수신하고, 액티비티 실행 중에 추가 및 삭제가 가능(다른 액티비티에 재사용할 수 있는 "하위 액티비티"와 같은 개념).
+
+<br/>
+
 ### 등장 배경 및 디자인 철학
 
 * Android 3.0(API level 11)에 처음으로 도입
-
-- 태블릿과 같은 대형 스크린에서 유연한 UI를 지원하기 위해
-  - 아래 그림에서와 같이 태블릿에서는 2개의 Fragment를 동시에 보여줄 수 있고, 모바일에서는 1개의 Fragment씩 보임
-- Fragment는 모듈식의 **재사용** 가능한 구조로 만들어야 함 => Fragment는 독립된 모듈로 재사용이 가능.
-- 하나의 fragment에서 다른 fraagment를 직접 조작하게 만들면 안 된다
+* 태블릿과 같은 대형 스크린에서 유연한 UI를 지원하기 위해
+    * 아래 그림에서와 같이 태블릿에서는 2개의 Fragment를 동시에 보여줄 수 있고, 모바일에서는 1개의 Fragment씩 보임
+* Fragment는 모듈식의 **재사용** 가능한 구조로 만들어야 함 => Fragment는 독립된 모듈로 재사용이 가능.
+* 하나의 fragment에서 다른 fraagment를 직접 조작하게 만들면 안 된다
 
 ![img](https://blog.kakaocdn.net/dn/sgzLR/btqClxNztmH/zaCd8P8xwYgLyqHV1C9kek/img.png)
 
@@ -16,7 +22,6 @@
 ### Fragment는 언제 사용할 수 있을까?
 
 * 태블릿과 같은 큰 화면에서
-
 - Tab layouts
 - BottomBar Navigation
 - Dialog Fragment
@@ -25,17 +30,15 @@
 
 <br/>
 
+## 생명주기
+
 ### Fragment 생명주기
 
 ![img](https://blog.kakaocdn.net/dn/cjG4Al/btqCgR02tfz/QgGnFzJHUeVLalglLiqEyk/img.png)Fragment의 생명주기 (출처: 구글 공식 문서)
 
 
-
-Activity 생명주기와 유사해 보이지만, 자세히 보면 Activity의 생명주기 사이사이에 몇몇 함수들이 추가되어 있다. 
-
 일반적으로 Fragment를 사용할 때 `onCreate()`, `onCreateView()`, `onPause()`는 아래와 같은 이유로 구현해주는 것이 좋다.
 
- 
 
 **`onCreate()`**
 
@@ -96,16 +99,136 @@ onPause에서는 fragment가 일부 보임. 즉 화면의 일부만 가려졌을
 
 <br/>
 
-### Fragment 사용 시 주의사항  
+## 사용 및 관리
 
+### 액티비티에 프래그먼트 추가하는법
 
-- 생성 시 newInstance() 사용이유 + 파라미터를 생성자로 안넘기고 bundle 로 전달 이유
-    - [재생성 때문](https://bsk2209.tistory.com/entry/Android-Fragment-newInstance%EB%A1%9C-%EC%83%9D%EC%84%B1%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0)
-    - Fragment는 기본 생성자만 사용해야 하는 이유([구글이 강력하게 권장하는](https://developer.android.com/reference/android/support/v4/app/Fragment.html?hl=ko))
-        - Fragment가 재시작될 때 호출되는 것은 기본 생성자임. 따라서 데이터를 setArguments가 아닌 생성자의 변수로 넘기면 재시작 시 데이터가 복구가 안되기 때문에!!
-        - Fragment가 재생성될 때 호출되는 함수 : Fragment[#instantiate(Context](https://m.blog.naver.com/BlogTagView.nhn?blogId=tpgns8488&pushNavigation=true&tagName=instantiate%28Context) context, String fname, **Bundle args**)
-        - ==> 따라서, bundle을 넘겨 생성할 경우 액티비티가 파기될 때 onSaveInstance에 저장하지 않아도 데이터가 복구됨!
-- 생성 시 액티비티에서 saveInstance가 null일 때만 생성하는 이유
-    - configuration change가 발생할 때, fragment 내에서 화면 상태를 onSaveInstance에 저장을 하고, onViewCreated 등에서 복구를 하게되는데,
-    - 만약 액티비티에서 saveinstance null 체크를 하지않게 되면 fragment가 이미 존재함에도 불구하고 새로 생성될 것임
-    - ⇒ 이렇게 되면 configuration change가 발생했을 때 fragment 상태가 보존되지 않게됨.
+1. 액티비티 레이아웃안에 프래그먼트 선언
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <fragment android:name="com.example.news.ArticleListFragment"
+            android:id="@+id/list"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+    <fragment android:name="com.example.news.ArticleReaderFragment"
+            android:id="@+id/viewer"
+            android:layout_weight="2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent" />
+</LinearLayout>
+```
+2. 프로그래밍 방식으로 시존 ViewGroup에 프래그먼트 추가
+```kotlin
+val fragmentManager = supportFragmentManager
+val fragmentTransaction = fragmentManager.beginTransaction()
+
+val fragment = ExampleFragment()
+fragmentTransaction.add(R.id.fragment_container, fragment)
+fragmentTransaction.commit()
+```
+
+<br/>
+
+### Fragment 관리
+Activity 내의 fragment를 관리하려면 `FragmentManager`를 사용해야 한다. 이것을 가져오려면 activity에서 `getSupportFragmentManager()`를 호출
+`FragmentManager`를 가지고 할 수 있는 여러 가지 일은 아래와 같다.
+* 액티비티 내에 존재하는 프래그먼트를 `findFragmentById()`로 가져오거나(액티비티 레이아웃 내에서 UI를 제공하는 프래그먼트의 경우) 또는 findFragmentByTag()로 가져온다(UI를 제공하거나 하지 않는 프래그먼트의 경우)
+* `popBackStack()`을 사용하여 프래그먼트를 백 스택에서 꺼냄
+* 백 스택에 변경 내용이 있는지 알아보기 위해 addOnBackStackChangedListener()로 리스너를 등록
+이전 섹션에서 설명한 바와 같이 `FragmentManager`를 사용해도 `FragmentTransaction`을 열 수 있다. 이렇게 하면 프래그먼트 추가, 제거 등의 트랜잭션을 수행할 수 있다.
+
+<br/>
+
+### Activity와의 통신
+Fragment는 FragmentActivity로부터 독립적인 객체로 구현되었고 여러 개의 액티비티 안에서 사용할 수 있는 것이 사실이지만, 프래그먼트의 주어진 인스턴스는 그것을 포함하고 있는 액티비티에 직접적으로 연결되어 있다.
+구체적으로 말하면, 이 프래그먼트는 getActivity()를 사용하여 FragmentActivity 인스턴스에 액세스하고 액티비티 레이아웃에서 뷰를 찾는 등의 작업을 손쉽게 수행할 수 있다 
+
+```kotlin
+val listView: View? = activity?.findViewById(R.id.list)
+```
+이와 마찬가지로 액티비티도 프래그먼트 안의 메서드를 호출할 수 있다. 그러려면 FragmentManager에서 Fragment에 대한 참조를 가져와야 하는데, 이때 `findFragmentById()` 또는 `findFragmentByTag()`를 사용. 
+```kotlin
+val fragment = supportFragmentManager.findFragmentById(R.id.example_fragment) as ExampleFragment
+```
+
+<br/>
+
+### Activity에 대한 이벤트 콜백 생성
+
+어떤 경우에는 액티비티 및/또는 액티비티가 호스팅하는 다른 프래그먼트로 이벤트 또는 데이터를 공유하는 데 프래그먼트가 필요할 수 있다. 데이터를 공유하려면 공유된 `ViewModel`을 생성한다.  ViewModel로 처리할 수 없는 이벤트를 전달해야 할 경우 프래그먼트 안에서 콜백 인터페이스를 정의하고 호스트 액티비티가 이를 구현하도록 요구할 수 있다. 액티비티가 인터페이스를 통해 콜백을 수신하면, 필요에 따라 그 정보를 레이아웃 내의 다른 프래그먼트와 공유할 수 있다.
+예를 들어 어떤 뉴스 애플리케이션은 액티비티 하나에 프래그먼트가 두 개 있다. 하나는 기사 목록을 표시(프래그먼트 A)하고 다른 하나는 기사 하나를 표시(프래그먼트 B)하는 경우, 목록 항목이 선택되면 프래그먼트 A가 액티비티에 알려야 프래그먼트 B에 해당 기사를 표시하라고 알릴 수 있다. 이 경우, `OnArticleSelectedListener` 인터페이스는 프래그먼트 A 내부에 선언된다.
+```kotlin
+public class FragmentA : ListFragment() {
+    ...
+    // Container Activity must implement this interface
+    interface OnArticleSelectedListener {
+        fun onArticleSelected(articleUri: Uri)
+    }
+    ...
+}
+
+```
+
+그러면 프래그먼트를 호스팅하는 액티비티가 `OnArticleSelectedListener` 인터페이스를 구현하고 `onArticleSelected()`를 재정의하여 프래그먼트 A로부터 발생한 이벤트를 프래그먼트 B에 알린다. 호스트 액티비티가 이 인터페이스를 구현하게 하려면 프래그먼트 A의 `onAttach()` 콜백 메서드(프래그먼트를 액티비티에 추가할 때 시스템이 호출하는 메서드)가 `OnArticleSelectedListener`의 인스턴스를 생성해야 한다. 이때 Activity로 전달되는 `onAttach()`를 형변환하는 방법을 사용합니다.
+
+```kotlin
+public class FragmentA : ListFragment() {
+
+    var listener: OnArticleSelectedListener? = null
+    ...
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        listener = context as? OnArticleSelectedListener
+        if (listener == null) {
+            throw ClassCastException("$context must implement OnArticleSelectedListener")
+        }
+
+    }
+    ...
+}
+```
+액티비티가 인터페이스를 구현하지 않았다면 프래그먼트가 ClassCastException를 발생시킨다. 성공 시에는 mListener 멤버가 액티비티의 OnArticleSelectedListener 구현에 대한 참조를 보유하므로, 프래그먼트 A가 액티비티와 이벤트를 공유할 수 있습니다. 이때 OnArticleSelectedListener 인터페이스가 정의한 메서드를 호출하는 방법을 사용한다. 예를 들어 프래그먼트 A가 ListFragment의 확장인 경우, 사용자가 목록 항목을 클릭할 때마다 시스템이 프래그먼트 안의 onListItemClick()을 호출하고, 그러면 이것이 onArticleSelected()를 호출하여 해당 이벤트를 액티비티와 공유한다.
+
+```kotlin
+public class FragmentA : ListFragment() {
+
+    var listener: OnArticleSelectedListener? = null
+    ...
+    override fun onListItemClick(l: ListView, v: View, position: Int, id: Long) {
+        // Append the clicked item's row ID with the content provider Uri
+        val noteUri: Uri = ContentUris.withAppendedId(ArticleColumns.CONTENT_URI, id)
+        // Send the event and Uri to the host activity
+        listener?.onArticleSelected(noteUri)
+    }
+    ...
+}
+
+```
+onListItemClick()에 전달된 id 매개변수는 클릭한 항목의 행 ID이며, 액티비티(또는 다른 프래그먼트)가 이것을 사용해 애플리케이션의 `ContentProvider`에서 기사를 가져온다.
+
+<br/>
+
+## 주의사항  
+
+#### 생성 시 newInstance() 사용이유 + 파라미터를 생성자로 안넘기고 bundle 로 전달 이유
+- [재생성 때문](https://bsk2209.tistory.com/entry/Android-Fragment-newInstance%EB%A1%9C-%EC%83%9D%EC%84%B1%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0)
+- Fragment는 기본 생성자만 사용해야 하는 이유([구글이 강력하게 권장하는](https://developer.android.com/reference/android/support/v4/app/Fragment.html?hl=ko))
+    - Fragment가 재시작될 때 호출되는 것은 기본 생성자임. 따라서 데이터를 setArguments가 아닌 생성자의 변수로 넘기면 재시작 시 데이터가 복구가 안되기 때문에!!
+    - Fragment가 재생성될 때 호출되는 함수 : Fragment[#instantiate(Context](https://m.blog.naver.com/BlogTagView.nhn?blogId=tpgns8488&pushNavigation=true&tagName=instantiate%28Context) context, String fname, **Bundle args**)
+    - ==> 따라서, bundle을 넘겨 생성할 경우 액티비티가 파기될 때 onSaveInstance에 저장하지 않아도 데이터가 복구됨!
+#### 생성 시 액티비티에서 saveInstance가 null일 때만 생성하는 이유
+- configuration change가 발생할 때, fragment 내에서 화면 상태를 onSaveInstance에 저장을 하고, onViewCreated 등에서 복구를 하게되는데,
+- 만약 액티비티에서 saveinstance null 체크를 하지않게 되면 fragment가 이미 존재함에도 불구하고 새로 생성될 것임
+- ⇒ 이렇게 되면 configuration change가 발생했을 때 fragment 상태가 보존되지 않게됨.
+
+----
+
+### Reference
+* https://developer.android.com/guide/fragments
+* https://bsk2209.tistory.com/entry/Android-Fragment-newInstance%EB%A1%9C-%EC%83%9D%EC%84%B1%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0
+* https://developer.android.com/reference/android/support/v4/app/Fragment.html?hl=ko
