@@ -85,7 +85,7 @@ onPause에서는 fragment가 일부 보임. 즉 화면의 일부만 가려졌을
     - Fragment는 기본 생성자만 사용해야 하는 이유([구글이 강력하게 권장하는](https://developer.android.com/reference/android/support/v4/app/Fragment.html?hl=ko))
         - Fragment가 재시작될 때 호출되는 것은 기본 생성자임. 따라서 데이터를 setArguments가 아닌 생성자의 변수로 넘기면 재시작 시 데이터가 복구가 안되기 때문에!!
         - Fragment가 재생성될 때 호출되는 함수 : Fragment[#instantiate(Context](https://m.blog.naver.com/BlogTagView.nhn?blogId=tpgns8488&pushNavigation=true&tagName=instantiate%28Context) context, String fname, **Bundle args**)
-        - ==> 따라서, bundle을 넘겨 생성할 경우 액티비티가 파기될 때 onSaveInstance에 저장하지 않아도 데이터가 복구됨!! >_<
+        - ==> 따라서, bundle을 넘겨 생성할 경우 액티비티가 파기될 때 onSaveInstance에 저장하지 않아도 데이터가 복구됨!
 - 생성 시 액티비티에서 saveInstance가 null일 때만 생성하는 이유
     - configuration change가 발생할 때, fragment 내에서 화면 상태를 onSaveInstance에 저장을 하고, onViewCreated 등에서 복구를 하게되는데,
     - 만약 액티비티에서 saveinstance null 체크를 하지않게 되면 fragment가 이미 존재함에도 불구하고 새로 생성될 것임
