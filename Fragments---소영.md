@@ -77,6 +77,25 @@ onPause에서는 fragment가 일부 보임. 즉 화면의 일부만 가려졌을
 
 <br/>
 
+### Activity 와 Fragment 의 생명주기 차이 
+
+![img](https://blog.kakaocdn.net/dn/zsxkm/btqCn119RKM/viPHXWOHgkBGJzVsiWbYUK/img.png)
+
+
+위 그림은 Activity와 Fragment의 생명주기의 관계를 잘 나타내고 있다. Activity와 Fragment의 생명주기는 거의 비슷하지만, Fragment에만 존재하는 생명주기는 아래와 같다.
+ 
+* **`onAttach()`** : Fragment가 Activity에 추가되었을 때 호출됨 (Activity가 전달됨)
+* **`onCreateView()`** : Fragment의 view를 그릴 때 호출됨
+* **`onActivityCreated()`** : 함수명 그대로 Activity의 onCreate()가 리턴됐을 때 호출됨
+* **`onDestroyView()`** : onCreateView()와 반대로 Fragment의 view가 지워질 때 호출됨
+* **`onDetach()`** : onAttach()와 반대로 Activity에서 제거될 때 호출됨
+ 
+추가로 Activity와 Fragment의 backstack 처리에는 아래와 같은 차이점이 있다.
+
+* Activity는 back stack(뒤로 가기)을 알아서 저장해주는 반면, Fragment는 addBackStack() 함수를 써서 back stack을 저장해줘야 한다. Fragment에서 addBackStack()을 사용하지 않으면 back stack은 저장되지 않음. 즉, 뒤로 가기가 자동으로 안 된다는 거.
+
+<br/>
+
 ### Fragment 사용 시 주의사항  
 
 
