@@ -101,6 +101,41 @@ onPause에서는 fragment가 일부 보임. 즉 화면의 일부만 가려졌을
 
 <br/>
 
+### 직접 Activity와 Fragment의 생명주기가 어떻게 동작하는지 로그로 찍어보자
+
+#### 시나리오
+
+![img](https://blog.kakaocdn.net/dn/MoB9U/btqCn0iNQ3Q/GlZi8uOWU5sBK0pIRenHPK/img.png)
+
+
+#### 1️⃣ 1번 과정 : MainActivity 시작
+
+![img](https://blog.kakaocdn.net/dn/wQOCq/btqClxVJscY/NvR8LyXgumcYXu2CK1EjTk/img.png)1번 과정에서 발생한 로그
+
+
+#### 2️⃣ 2번 과정 : FragmentAcvity로 이동, FragmentAcvity에서는 FragmentA 시작
+
+아래 로그를 보면, 예상과는 달랐던 것은 FragmentActivity와 FragmentA모두 resume() 된 후에 MainActivity의 onStop()이 호출된다는 점이다. 
+
+![img](https://blog.kakaocdn.net/dn/onBIV/btqCpRFF3MK/7GWyqHD0rRqV21CXhfxQ3k/img.png)2번 과정에서 발생한 로그
+ 
+
+#### 3️⃣ 3번 과정 : FragmentActivity에서 FragmentA를 FragmentB로 교체
+
+FragmentB로 교체하면 FragmentA가 모두 종료되고 이동하는 것이 아닌, FragmentB의 onAttach, onCreate()가 먼저 호출되고 FragmentA가 종료되는 것을 볼 수 있다. 
+
+![img](https://blog.kakaocdn.net/dn/wiau4/btqCjRUD5sp/yx3Wm9Qh1PZH8bfuqXEfB1/img.png)3번 과정에서 발생한 로그
+
+
+#### 4️⃣ 4번 과정 : FragmentActivity에서 뒤로 가기 버튼을 눌러 다시 MainActivity로 돌아감
+
+이 과정 역시, MainActivity가 다시 시작된 후에 FragmentActivity와 FragmentB가 완전히 종료된다. 잘 알아두자.
+
+![img](https://blog.kakaocdn.net/dn/bKaoP6/btqCjQ9dsjL/I2aBbrKcbvvKkrMVma82C0/img.png)4번 과정에서 발생한 로그
+
+
+<br/>
+
 ## 사용 및 관리
 
 ### 액티비티에 프래그먼트 추가하는법
