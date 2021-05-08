@@ -34,7 +34,9 @@ Fragment는 FragmentActivity 내의 어떤 동작 또는 사용자 인터페�
 
 ### Fragment 생명주기
 
-![img](https://blog.kakaocdn.net/dn/cjG4Al/btqCgR02tfz/QgGnFzJHUeVLalglLiqEyk/img.png)Fragment의 생명주기 (출처: 구글 공식 문서)
+![img](https://developer.android.com/images/guide/fragments/fragment-view-lifecycle.png)
+
+![img](https://developer.android.com/images/guide/fragments/stop-save-order.png)
 
 
 일반적으로 Fragment를 사용할 때 `onCreate()`, `onCreateView()`, `onPause()`는 아래와 같은 이유로 구현해주는 것이 좋다.
