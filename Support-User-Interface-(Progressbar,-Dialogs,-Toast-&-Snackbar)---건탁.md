@@ -1,3 +1,11 @@
+
+
+
+
+
+***
+
+
 ![클래스](https://user-images.githubusercontent.com/44129630/118264337-84523f00-b4f2-11eb-84a6-952ceee1c700.png)  
 ![클래스구조](https://user-images.githubusercontent.com/44129630/118264695-08a4c200-b4f3-11eb-895b-7106ada69eba.png)
 
@@ -29,12 +37,8 @@ SnackBar에 메시지 버튼 추가 가능
 ![스낵바 리스너 설정](https://user-images.githubusercontent.com/44129630/118279938-a8b81680-b506-11eb-823b-eb3e4d5b5db8.png)  
 
 
-
-
-
-
-
 ***
+https://developer.android.com/guide/topics/ui/dialogs
 https://developer.android.com/training/snackbar/action
 https://developer.android.com/reference/android/widget/Toast  
 https://developer.android.com/training/snackbar  
