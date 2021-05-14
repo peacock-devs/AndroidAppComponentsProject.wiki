@@ -1,4 +1,3 @@
-# Dialogs  
 ![base Dialog](https://user-images.githubusercontent.com/44129630/118281308-0731c480-b508-11eb-901e-5be5d10876cd.png)  
 Dialog는 dialogs의 기본클래스지만 **Dialog를 직접 인스턴스화하지 않아야함**  
 **다음 아래 subclass를 사용해야함**  
@@ -10,6 +9,9 @@ Dialog는 dialogs의 기본클래스지만 **Dialog를 직접 인스턴스화하
 대신 [ProgressBar](https://developer.android.com/reference/android/widget/ProgressBar)사용을 추천  
 
 
+다이얼로그 컨테이너로서 [DialogFragment](https://developer.android.com/reference/androidx/fragment/app/DialogFragment)를 사용  
+DialogFragment는 Dialog 만들고 모양을 관리하는데 필요한 기능을 제공함  
+
 
 
 
@@ -19,11 +21,8 @@ Dialog는 dialogs의 기본클래스지만 **Dialog를 직접 인스턴스화하
 
 ***
 
-# SnackBar  
-
-
-![클래스](https://user-images.githubusercontent.com/44129630/118264337-84523f00-b4f2-11eb-84a6-952ceee1c700.png)  
-![클래스구조](https://user-images.githubusercontent.com/44129630/118264695-08a4c200-b4f3-11eb-895b-7106ada69eba.png)
+![SnackBar 클래스](https://user-images.githubusercontent.com/44129630/118264337-84523f00-b4f2-11eb-84a6-952ceee1c700.png)  
+![SnackBar 클래스구조](https://user-images.githubusercontent.com/44129630/118264695-08a4c200-b4f3-11eb-895b-7106ada69eba.png)
 
 - BaseTransientBottomBar - 앱 화면의 아래 엣지에 일시적으로 나오는 Bar의 기본 클래스  
 - BaseTransientBottomBar.BaseCallback  
@@ -56,6 +55,7 @@ SnackBar에 메시지 버튼 추가 가능
 ***
 https://developer.android.com/reference/android/app/Dialog  
 https://developer.android.com/guide/topics/ui/dialogs
+https://developer.android.com/reference/androidx/fragment/app/DialogFragment
 https://developer.android.com/training/snackbar/action
 https://developer.android.com/reference/android/widget/Toast  
 https://developer.android.com/training/snackbar  
