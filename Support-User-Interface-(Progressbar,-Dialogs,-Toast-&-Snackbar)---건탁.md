@@ -2,9 +2,9 @@
 ![base Dialog](https://user-images.githubusercontent.com/44129630/118281308-0731c480-b508-11eb-901e-5be5d10876cd.png)  
 Dialog는 dialogs의 기본클래스지만 **Dialog를 직접 인스턴스화하지 않아야함**  
 **다음 아래 subclass를 사용해야함**  
-- AlertDialog - 타이틀, 3개 버튼, 선택가능한 리스트, 커스텀 레이아웃이 가능한 다이얼로그  
-- DatePickerDialog - 날짜를 선택가능한 다이얼로그  
-- TimePickerDialog - 시간 선택이 가능한 다이얼로그  
+- [AlertDialog](https://developer.android.com/reference/android/app/AlertDialog) - 타이틀, 3개 버튼, 선택가능한 리스트, 커스텀 레이아웃이 가능한 다이얼로그  
+- [DatePickerDialog](https://developer.android.com/reference/android/app/DatePickerDialog) - 날짜를 선택가능한 다이얼로그  
+- [TimePickerDialog](https://developer.android.com/reference/android/app/TimePickerDialog) - 시간 선택이 가능한 다이얼로그  
 
 * [ProgressDialg](https://developer.android.com/reference/android/app/ProgressDialog)는 유저와의 인터렉션을 막는 이유로 **deprecated** 되었음  
 대신 [ProgressBar](https://developer.android.com/reference/android/widget/ProgressBar)사용을 추천  
