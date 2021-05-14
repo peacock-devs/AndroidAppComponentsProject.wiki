@@ -2,13 +2,11 @@
 ![클래스구조](https://user-images.githubusercontent.com/44129630/118264695-08a4c200-b4f3-11eb-895b-7106ada69eba.png)
 
 - BaseTransientBottomBar - 앱 화면의 아래 엣지에 일시적으로 나오는 Bar의 기본 클래스  
-- BaseTransientBottomBar.BaseCallback
+- BaseTransientBottomBar.BaseCallback  
 - BaseTransientBottomBar.Behavior - BaseTransientBottomBar의 행동  
-- Snackbar - 
+- Snackbar
 - Snackbar.Callback
 
-
-SnackBar  
 ### CoordinatorLayout 사용  
 Snackbar는 뷰에 View 클래스에 파생된 객체에 붙어 있는경우 기본기능을 제공함  
 Snackbar가 CoordinatorLayout에 attached된 상태라면 추가적인 특성을 갖게됨  
@@ -22,7 +20,14 @@ CoordinatorLayout클래스는 FrameLayout 기능의 상위 집합을 제공함
 ![CoordinatorLayout Root에 위치](https://user-images.githubusercontent.com/44129630/118270115-80c2b600-b4fa-11eb-9758-69208668bddc.png)
 
 
-### message에 Action추가하기  
+### SnackBar에 액션 추가하기  
+SnackBar에 메시지 버튼 추가 가능  
+- SnackBar 리스너 정의  
+![스낵바 리스너 정의](https://user-images.githubusercontent.com/44129630/118279809-845c3a00-b506-11eb-87ce-d98554252f71.png)  
+
+- SnackBar 리스너 설정  
+![스낵바 리스너 설정](https://user-images.githubusercontent.com/44129630/118279938-a8b81680-b506-11eb-823b-eb3e4d5b5db8.png)  
+
 
 
 
@@ -30,6 +35,7 @@ CoordinatorLayout클래스는 FrameLayout 기능의 상위 집합을 제공함
 
 
 ***
+https://developer.android.com/training/snackbar/action
 https://developer.android.com/reference/android/widget/Toast  
 https://developer.android.com/training/snackbar  
 https://developer.android.com/reference/com/google/android/material/snackbar/Snackbar  
