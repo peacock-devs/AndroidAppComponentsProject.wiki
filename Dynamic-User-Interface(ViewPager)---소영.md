@@ -1,1 +1,0 @@
-Dynamic User Interface(ViewPager) - 소영
