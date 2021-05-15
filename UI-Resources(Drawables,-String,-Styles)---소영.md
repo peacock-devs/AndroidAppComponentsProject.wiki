@@ -1,1 +1,0 @@
-UI Resources(Drawables, String, Styles)   소영
