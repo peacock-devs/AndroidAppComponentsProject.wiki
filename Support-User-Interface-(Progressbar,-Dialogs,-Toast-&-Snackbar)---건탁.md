@@ -10,9 +10,23 @@ Dialog는 dialogs의 기본클래스지만 **Dialog를 직접 인스턴스화하
 
 
 다이얼로그 컨테이너로서 [DialogFragment](https://developer.android.com/reference/androidx/fragment/app/DialogFragment)를 사용  
-DialogFragment는 Dialog 만들고 모양을 관리하는데 필요한 기능을 제공함  
+DialogFragment는 Dialog개체에 대한 메서드를 호출하는 하지 않고 Dialog 만들고 모양을 관리하는데 필요한 컨트롤를 제공함  
+DialogFragment을 사용하면 사용자가 뒤로 단추를 누르거나 화면을 회전 할 때와 같은 생명주기 이벤트를 올바르게 처리 가능  
 
+DialogFragment 
 
+- AlertDialg 생성하기  
+<img width="1069" alt="다이얼로그 생성" src="https://user-images.githubusercontent.com/44129630/118343203-7c31e800-b562-11eb-967f-bf621c248b4f.png">    
+</br>
+- 커스텀 다이얼로그 생성하기   
+<img width="1106" alt="커스텀 다이얼로그 생성" src="https://user-images.githubusercontent.com/44129630/118343397-bfd92180-b563-11eb-8255-b9055cad2d3b.png">  
+
+Dialog에서 Host로 인터페이스를 정의 하여 이벤트 전달   
+**Dialog에서 인터페이스 정의**  
+<img width="795" alt="다이얼로그 인터페이스" src="https://user-images.githubusercontent.com/44129630/118343554-bdc39280-b564-11eb-8781-8c7443147a71.png">  
+
+**Host에서 인터페이스 구현**   
+<img width="796" alt="host에서 인터페이스 구현" src="https://user-images.githubusercontent.com/44129630/118343587-e5b2f600-b564-11eb-8a54-c4c9326fc4b4.png">  
 
 
 
@@ -53,6 +67,7 @@ SnackBar에 메시지 버튼 추가 가능
 
 
 ***
+https://developer.android.com/reference/android/app/AlertDialog
 https://developer.android.com/reference/android/app/Dialog  
 https://developer.android.com/guide/topics/ui/dialogs
 https://developer.android.com/reference/androidx/fragment/app/DialogFragment
