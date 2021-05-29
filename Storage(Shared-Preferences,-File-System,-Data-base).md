@@ -3,7 +3,7 @@
 
 
 앱 데이터를 저장하는 방법  
-1. 앱 저장소(App-specific storage)
+1. 각각 앱이 소유한 저장소(App-specific storage)
 2. 공유저장소(Shared storage)
 3. Preferences 
 4. database
@@ -11,7 +11,7 @@
 <img width="607" src="https://user-images.githubusercontent.com/44129630/120051128-5e807a80-c05a-11eb-997f-1134fb59f670.png">  
 
 
-### Access app-specific files  
+### 각각 앱이 소유한 저장소(Access app-specific files) 
 **다른앱이 액세스 할 필요가 없거나 액세스 해서는 안되는 파일들을 저장할 수 있는 위치**  
 - 내부 저장소 디렉터리
   - 영구 파일을 저장하기 위한 위치+캐시 데이터를 저장하기 위한 위치를 포함  
@@ -24,3 +24,16 @@
 
 사용자가 앱을 제거하면 앱별 저장소에 저장된 파일이 제거됨  
 ex) 사진 캡처한 사진이 해당 앱이 제거된 후에도 액세스 할수 있도록 하려면 공유 저장소를 사용하여 미디어 컬렉션에 저장해야함  
+[파일 암포화 가능(Jetpack)](https://developer.android.com/topic/security/data)
+
+### 공유저장소  
+**사용자가 앱 제거후에도 다른 앱에서 엑세스 해야되는 파일을 저장할 수 있는 저장소**  
+ex)캡쳐된 사진 같은 데이터)      
+공유가능한 데이터 종류  
+- 미디어 콘텐츠
+- 문서 및 기타 파일
+- 데이터셋
+
+***
+
+https://developer.android.com/training/data-storage/app-specific  
