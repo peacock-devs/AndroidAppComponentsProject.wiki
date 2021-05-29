@@ -10,7 +10,7 @@
 
 <img width="607" src="https://user-images.githubusercontent.com/44129630/120051128-5e807a80-c05a-11eb-997f-1134fb59f670.png">  
 
-
+## 저장소
 ### 각각 앱이 소유한 저장소(Access app-specific files) 
 **다른앱이 액세스 할 필요가 없거나 액세스 해서는 안되는 파일들을 저장할 수 있는 위치**  
 - 내부 저장소 디렉터리
@@ -41,11 +41,12 @@ ex)캡쳐된 사진 같은 데이터)
   - 머신러닝 및 미디어 재생과 같은 사용 사례를 지원  
   - [BlobStoreManager API를 이용하여 접근](https://developer.android.com/reference/android/app/blob/BlobStoreManager)  
   - ex) 타이핑 도중 사용자가 자주 사용하는 단어를 보여줌 
+### key-value data 저장  
+- [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) 개체의 key-value 쌍을 포함하는 파일을 가리키는 및 간단한 방법 읽고을 쓰기를 제공  
+- 저장하려는 key-value 모음이 상대적으로 적은 경우 사용  
 
 
-
-
-### 모든 데이터 관리  
+## 모든 데이터 관리  
 - 모든 파일 액세스라는 특별한 앱 액세스를 제공
 - ex)바이러스 백신 앱의 기본 사용 사례는 여러 디렉터리에서 여러 파일을 정기적으로 검사 필요 
      이 검사에서 시스템 파일 선택기를 사용하여 디렉터리를 선택하기 위해 반복적 인 사용자 상호 작용이 필요한 경우 사용자 환경이 좋지 않을 수 있음
