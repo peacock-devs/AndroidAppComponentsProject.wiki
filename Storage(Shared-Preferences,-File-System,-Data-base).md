@@ -29,11 +29,22 @@ ex) 사진 캡처한 사진이 해당 앱이 제거된 후에도 액세스 할�
 ### 공유저장소  
 **사용자가 앱 제거후에도 다른 앱에서 엑세스 해야되는 파일을 저장할 수 있는 저장소**  
 ex)캡쳐된 사진 같은 데이터)      
-공유가능한 데이터 종류  
+공유 저장소에 다룰 수 있는 데이터 종류(데이터를 저장하고 데이터에 접근하기 위한 API 제공)  
 - 미디어 콘텐츠
+  - 모든 사진에 대한 공통 위치, 모든 음악 및 오디오 파일에 대한 또 다른 공통 위치 등을 갖게 됨  
+  - [MediaStore API를 사용하여 접근](https://developer.android.com/reference/android/provider/MediaStore)
 - 문서 및 기타 파일
+  - EPUB 형식을 사용하는 PDF 문서 및 책과 같은 다른 파일 유형을 포함하기위한 특수 디렉토리 존재  
+  - platform's Storage Access Framework를 사용하여 파일에 접근 가능  
 - 데이터셋
+  - Android 11 (API 레벨 30) 이상에서 시스템은 여러 앱에서 사용할 수있는 대규모 데이터셋을 캐시함  
+  - 머신러닝 및 미디어 재생과 같은 사용 사례를 지원  
+  - [BlobStoreManager API를 이용하여 접근](https://developer.android.com/reference/android/app/blob/BlobStoreManager)  
+  - ex) 타이핑 도중 사용자가 자주 사용하는 단어를 보여줌 
+
+
 
 ***
 
 https://developer.android.com/training/data-storage/app-specific  
+https://developer.android.com/reference/android/provider/MediaStore  
