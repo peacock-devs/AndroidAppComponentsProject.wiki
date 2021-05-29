@@ -39,16 +39,14 @@ ex)캡쳐된 사진 같은 데이터)
   - 머신러닝 및 미디어 재생과 같은 사용 사례를 지원  
   - [BlobStoreManager API를 이용하여 접근](https://developer.android.com/reference/android/app/blob/BlobStoreManager)  
   - ex) 타이핑 도중 사용자가 자주 사용하는 단어를 보여줌 
+
 ### Shared Preference
 - [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) 개체의 key-value 쌍을 포함하는 파일을 가리키는 및 간단한 방법 읽고을 쓰기를 제공  
 - 저장하려는 key-value 모음이 상대적으로 적은 경우 사용  
 
 
-
-
 ### 로컬 데이터베이스  
 - Room  
-
 
 
 ## 외부 저장소 사용 권한 및 엑세스 권한
@@ -61,6 +59,7 @@ ex)캡쳐된 사진 같은 데이터)
 - 왜냐하면 파일 시스템에서 앱들이 실제로 쓰는 영역만 접근 가능하기 때문임
 - 안드로이드 11은 MANAGE_EXTERNAL_STORAGE가 생겼고 이 권한은 앱전용 디렉토리 바깥의 파일과 MediaStore 쓰기권한을 가질 수 있음
 
+<br/>
 
 ## Scoped storage
 - 사용자에게 파일에 대한 더 많은 제어 권한을 제공
@@ -71,10 +70,7 @@ ex)캡쳐된 사진 같은 데이터)
 - 앱전용 파일을 외부 저장소에 저장하는 경우 이러한 파일을 범위가 지정된 저장소에 더 쉽게 적용 가능  
 - 이렇게하면 범위가 지정된 저장소가 활성화 된 경우 앱에서 이러한 파일에 대한 액세스를 유지함  
 
-
-- Andorid 10 이상부터는 직접적으로 external 
-
-
+<br/>
 
 ## 모든 데이터 관리  
 - 모든 파일 액세스라는 특별한 앱 액세스를 제공
@@ -82,6 +78,7 @@ ex)캡쳐된 사진 같은 데이터)
      이 검사에서 시스템 파일 선택기를 사용하여 디렉터리를 선택하기 위해 반복적 인 사용자 상호 작용이 필요한 경우 사용자 환경이 좋지 않을 수 있음
      파일 관리자 앱, 백업 및 복원 앱, 문서 관리 앱과 같은 다른 사용 사례에는 유사한 고려 사항이 필요할 수 있음
 
+<br/>
 
 ## Shared Preference
 
