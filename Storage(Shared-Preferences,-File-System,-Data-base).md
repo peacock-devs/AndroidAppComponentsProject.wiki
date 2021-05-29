@@ -44,7 +44,15 @@ ex)캡쳐된 사진 같은 데이터)
 
 
 
-***
 
+### 모든 데이터 관리  
+- 모든 파일 액세스라는 특별한 앱 액세스를 제공
+- ex)바이러스 백신 앱의 기본 사용 사례는 여러 디렉터리에서 여러 파일을 정기적으로 검사 필요 
+     이 검사에서 시스템 파일 선택기를 사용하여 디렉터리를 선택하기 위해 반복적 인 사용자 상호 작용이 필요한 경우 사용자 환경이 좋지 않을 수 있음
+     파일 관리자 앱, 백업 및 복원 앱, 문서 관리 앱과 같은 다른 사용 사례에는 유사한 고려 사항이 필요할 수 있음
+
+***
+https://developer.android.com/training/data-storage/shared
 https://developer.android.com/training/data-storage/app-specific  
 https://developer.android.com/reference/android/provider/MediaStore  
+https://developer.android.com/training/data-storage/manage-all-files  
