@@ -1,4 +1,6 @@
-앱 데이터를 저장하는 방법  
+# 안드로이드 파일시스템  
+> Android uses a file system that's similar to disk-based file systems on other platforms. The system provides several options for you to save your app data:
+
 1. 각각 앱이 소유한 저장소(App-specific storage)
 2. 공유저장소(Shared storage)
 3. Preferences 
@@ -37,9 +39,12 @@ ex)캡쳐된 사진 같은 데이터)
   - 머신러닝 및 미디어 재생과 같은 사용 사례를 지원  
   - [BlobStoreManager API를 이용하여 접근](https://developer.android.com/reference/android/app/blob/BlobStoreManager)  
   - ex) 타이핑 도중 사용자가 자주 사용하는 단어를 보여줌 
-### key-value data 저장  
+### Shared Preference
 - [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) 개체의 key-value 쌍을 포함하는 파일을 가리키는 및 간단한 방법 읽고을 쓰기를 제공  
 - 저장하려는 key-value 모음이 상대적으로 적은 경우 사용  
+
+
+
 
 ### 로컬 데이터베이스  
 - Room  
@@ -77,9 +82,67 @@ ex)캡쳐된 사진 같은 데이터)
      이 검사에서 시스템 파일 선택기를 사용하여 디렉터리를 선택하기 위해 반복적 인 사용자 상호 작용이 필요한 경우 사용자 환경이 좋지 않을 수 있음
      파일 관리자 앱, 백업 및 복원 앱, 문서 관리 앱과 같은 다른 사용 사례에는 유사한 고려 사항이 필요할 수 있음
 
-***
+
+## Shared Preference
+
+> Interface for accessing and modifying preference data returned by Context.getSharedPreferences(String, int). For any particular set of preferences, there is a single instance of this class that all clients share.
+
+### 내부 구조
+
+- 인터페이스의 구현체는 `SharedPreferencesImpl` 
+- 위 구현체에서 데이터는 `private Map<String, Object> mMap;` 에 담겨서, 아래와 같이 데이터를 get() 함.
+    ![1](https://user-images.githubusercontent.com/24906264/120054052-a60e0300-c068-11eb-915a-d6c8c96db7fc.png)
+
+- putXXX() 함수는 `private final Map<String, Object> mModified = new HashMap<>()`; 에 의해 아래와 같이 처리됨.
+    ![2](https://user-images.githubusercontent.com/24906264/120054053-a7d7c680-c068-11eb-859c-2bbb9157ac93.png) 
+
+
+### commitToMemory()
+
+- putXXX() 을 통해 데이터 수정을 한 경우는, private 함수인 commitToMemory() 에 의해 처리됨.
+- commit() 과 apply() 함수 내부에서 동일하게 위 함수를 호출
+- `mModified` 에 넣어 놓은 수정사항들을 처리하는 로직 👇
+![3](https://user-images.githubusercontent.com/24906264/120054054-a8705d00-c068-11eb-8ab0-4084577d4d65.png) 
+
+
+실제로 데이터를 disk 에 write 하는 부분은 아래 함수 호출에 의해 처리됨
+
+```java
+SharedPreferencesImpl.this.enqueueDiskWrite(mcr, null/* sync write on this thread okay */);
+
+/**
+enqueueDiskWrite 내부에서 writeToFile() 을 호출 
+*/ 
+```
+
+### commit() vs apply()
+
+- commit() : synchronous 하게 disk 에 값을 저장하고, 저장에 성공하면 true 를 반환
+- apply() : commit() 과 달리, 변경사항을 in-memory 에 즉시 저장하면서 asynchronous 하게 디스크에 저장한다.
+- 만약 동일한 shared preferences 에, apply() 가 실행중일 때 다른 곳에서 commit() 을 수행하려고 하면, 모든 async commits 들이 완료될 때 까지 commit()은 block 된다.
+- 따라서, 결과값이 필요하지 않고, 메인 스레드에서 돌리고 싶다면, apply() 를 사용할것. (by 코드 주석)
+
+아래에서 함수 내부 차이를 보면, `mcr.writtenToDiskLatch.await();` 을 처리하는 방식이 다르다.
+
+- apply() 에서는 스레드를 사용해 asynchronous 하게
+- commit() 에서는 synchronous 하게 
+
+| apply() | commit() |
+| ---------- | ----------- |
+| ![4](https://user-images.githubusercontent.com/24906264/120054055-a908f380-c068-11eb-9033-e58202a993ef.png) | ![5](https://user-images.githubusercontent.com/24906264/120054056-a9a18a00-c068-11eb-98a5-28dca8b9dfa6.png) |
+
+<br/>
+
+---
+
+
+## Reference
+[Data and file storage overview](https://developer.android.com/training/data-storage#pref)  
+[App data and files 목차 공식문서](https://developer.android.com/guide/topics/data)  
+[Preference Jetpack 에서 어떻게 사용하는지 공식 문서](https://developer.android.com/guide/topics/ui/settings/use-saved-values)  
 https://developer.android.com/training/data-storage/manage-all-files  
 https://developer.android.com/training/data-storage/shared  
 https://developer.android.com/training/data-storage/app-specific  
 https://developer.android.com/reference/android/provider/MediaStore  
 https://developer.android.com/training/data-storage/manage-all-files  
+https://youngest-programming.tistory.com/386  
