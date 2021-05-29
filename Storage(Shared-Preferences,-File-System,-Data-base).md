@@ -45,6 +45,14 @@ ex)캡쳐된 사진 같은 데이터)
 - [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) 개체의 key-value 쌍을 포함하는 파일을 가리키는 및 간단한 방법 읽고을 쓰기를 제공  
 - 저장하려는 key-value 모음이 상대적으로 적은 경우 사용  
 
+### 로컬 데이터베이스  
+- Room  
+
+
+## 스토리지 사용 모범 사례  
+
+
+
 
 ## 모든 데이터 관리  
 - 모든 파일 액세스라는 특별한 앱 액세스를 제공
