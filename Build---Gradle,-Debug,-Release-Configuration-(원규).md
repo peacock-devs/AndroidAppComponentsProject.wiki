@@ -48,4 +48,67 @@ APK를 축소 및 난도 처리하고 릴리즈 키로 서명하는 릴리즈 �
 빌드 시스템으로 특정 화면 밀도나 Application Binary Interface(ABI)에 필요한 코드와 리소스만 포함된 다양한 APK를 자동으로 빌드할 수 있습니다.
 [다중 APK 빌드 방법](https://developer.android.com/studio/build/configure-apk-splits?hl=ko)
 
+# settings.gradle
+프로젝트 루트 디렉토리에 위치하며 Gradle이 앱을 빌드할때 어떤 모듈을 포함해야하는지 알려준다. 대부분의 프로젝트는 다음과 같다.
+```kotlin
+include(":app")
+```
+하지만 멀티 모듈 프로젝트는 각각의 모듈을 지정해줘야한다.
+
+# 최상위 빌드 파일 build.gradle
+프로젝트 루트 디렉토리에 위치하며 프로젝트 내 모든 모듈에 적용되는 설정을 정의한다. 기본적으로 최상위 빌드 파일은 buildscript 블록을 사용하여 프로젝트의 모든 모듈에 공통적 인 Gradle 저장소 및 종속성을 정의합니다. 다음 코드 샘플은 새 프로젝트를 만든 후 최상위 build.gradle에서 찾을 수있는 기본 설정 및 DSL 요소를 설명합니다.
+
+```kotlin
+/**
+ * The buildscript block is where you configure the repositories and
+ * dependencies for Gradle itself—meaning, you should not include dependencies
+ * for your modules here. For example, this block includes the Android plugin for
+ * Gradle as a dependency because it provides the additional instructions Gradle
+ * needs to build Android app modules.
+ */
+
+buildscript {
+
+    /**
+     * The repositories block configures the repositories Gradle uses to
+     * search or download the dependencies. Gradle pre-configures support for remote
+     * repositories such as JCenter, Maven Central, and Ivy. You can also use local
+     * repositories or define your own remote repositories. The code below defines
+     * JCenter as the repository Gradle should use to look for its dependencies.
+     */
+
+    repositories {
+        google()
+        jcenter()
+    }
+
+    /**
+     * The dependencies block configures the dependencies Gradle needs to use
+     * to build your project. The following line adds Android plugin for Gradle
+     * version 4.2.0 as a classpath dependency.
+     */
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:4.2.0")
+    }
+}
+
+/**
+ * The allprojects block is where you configure the repositories and
+ * dependencies used by all modules in your project, such as third-party plugins
+ * or libraries. However, you should configure module-specific dependencies in
+ * each module-level build.gradle file. For new projects, Android Studio
+ * includes JCenter and Google's Maven repository by default, but it does not
+ * configure any dependencies (unless you select a template that requires some).
+ */
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+    }
+}
+
+```
+
 
