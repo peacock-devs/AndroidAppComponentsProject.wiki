@@ -60,21 +60,18 @@ include(":app")
 
 ```kotlin
 /**
- * The buildscript block is where you configure the repositories and
- * dependencies for Gradle itself—meaning, you should not include dependencies
- * for your modules here. For example, this block includes the Android plugin for
- * Gradle as a dependency because it provides the additional instructions Gradle
- * needs to build Android app modules.
+ * 빌드스크립트 블록은 리파지토리와 종속성을 설정하는곳이며 모듈의 종속성을 포함하면 안됩니다.
+ * 예를들어, 이 블록은 안드로이드 앱 모듈을 빌드하는데 필요한 추가적인 지시를 제공하기 때문에
+ * 종속성으로서의 Gradle을 위한 안드로이드 플러그인을 포함하고있습니다.
  */
 
 buildscript {
 
     /**
-     * The repositories block configures the repositories Gradle uses to
-     * search or download the dependencies. Gradle pre-configures support for remote
-     * repositories such as JCenter, Maven Central, and Ivy. You can also use local
-     * repositories or define your own remote repositories. The code below defines
-     * JCenter as the repository Gradle should use to look for its dependencies.
+     * 리파지토리 블록은 Gradle이 의존성을 검색 혹은 다운로드 할때 사용할 저장소를 설정합니다.
+     * Gradle pre-configures는 원격 저장소인 JCenter, Maven Central, Ivy 등을 지원합니다.
+     * 물론 로컬 저장소나 자신의 원격 저장소를 사용할 수도 있습니다.
+     * 밑에 코드는 Gradle 저장소로서 JCenter를 사용합니다.
      */
 
     repositories {
@@ -83,9 +80,7 @@ buildscript {
     }
 
     /**
-     * The dependencies block configures the dependencies Gradle needs to use
-     * to build your project. The following line adds Android plugin for Gradle
-     * version 4.2.0 as a classpath dependency.
+     * dependencies 블록은 프로젝트를 빌드할때 사용한 Gradle의 의존성 버전을 설정합니다.
      */
 
     dependencies {
@@ -94,12 +89,9 @@ buildscript {
 }
 
 /**
- * The allprojects block is where you configure the repositories and
- * dependencies used by all modules in your project, such as third-party plugins
- * or libraries. However, you should configure module-specific dependencies in
- * each module-level build.gradle file. For new projects, Android Studio
- * includes JCenter and Google's Maven repository by default, but it does not
- * configure any dependencies (unless you select a template that requires some).
+ * allprojects 블록은 프로젝트안에 모든 모듈의 서드파티 플러그인이나 라이브러리 같은 리파지토리와 의존성을 설정합니다.
+ * 하지만 각각의 모듈 레벨 build.gradle 파일에서 모듈 전용 의존성을 설정해야합니다.
+ *  Android Studio에는 기본적으로 JCenter 및 Google의 Maven 저장소가 포함되어 있지만 종속성을 구성하지 않습니다 (일부 필요한 템플릿을 선택하지 않는 한).
  */
 
 allprojects {
@@ -119,12 +111,11 @@ buildscript {...}
 
 allprojects {...}
 
-// The extra object can be used for custom properties and makes them available to all
-// modules in the project.
-// The following are only a few examples of the types of properties you can define.
+//추가적인 객체는 커스텀 프로퍼티에서 사용할 수 있으며 프로젝트의 모든 모듈에서 사용할 수 있습니다.
+//다음은 정의 할 수있는 프로퍼티 유형의 몇 가지 예입니다.
 extra["compileSdkVersion"] = 28
-// You can also create properties to specify versions for dependencies.
-// Having consistent versions between modules can avoid conflicts with behavior.
+// 특정한 의존성 버전을 명시한 프로퍼티를 만들 수도 있습니다.
+// 모듈간에 일관된 버전이 있으면 충돌을 피할 수 있습니다.
 extra["supportLibVersion"] = "28.0.0"
 ...
 }
@@ -134,7 +125,7 @@ extra["supportLibVersion"] = "28.0.0"
 
 ```kotlin
 android {
-    // Use the following syntax to access properties you defined at the project level:
+    //다음 구문을 사용하여 프로젝트 레벨에서 정의한 프로퍼티에 액세스합니다.
     // rootProject.extra["property_name"]
     compileSdkVersion(rootProject.extra["sdkVersion"])
 
@@ -159,9 +150,7 @@ dependencies {
 
 ```kotlin
 /**
- * The first section in the build configuration applies the Android plugin for
- * Gradle to this build and makes the android block available to specify
- * Android-specific build options.
+ * 빌드 구성의 첫 번째 섹션은 Gradle 용 Android 플러그인을 이 빌드에 적용하고 Android 블록을 사용하여 Android 관련 빌드 옵션을 지정할 수 있도록 합니다.
  */
 
 plugins {
@@ -169,27 +158,22 @@ plugins {
 }
 
 /**
- * The android block is where you configure all your Android-specific
- * build options.
+ * 안드로이드 블록은 모든 안드로이드 전용 빌드 옵션을 설정합니다.
  */
 
 android {
 
     /**
-     * compileSdkVersion specifies the Android API level Gradle should use to
-     * compile your app. This means your app can use the API features included in
-     * this API level and lower.
+     * compileSdkVersion은 앱을 컴파일할때 사용할 안드로이드 API 레벨 Gradle을 설정합니다.
+     * 이 말은 앱이 설정한 API레벨이하의 모든 기능들을 사용할 수 있음을 의미합니다.
      */
 
     compileSdkVersion(28)
 
     /**
-     * buildToolsVersion specifies the version of the SDK build tools, command-line
-     * utilities, and compiler that Gradle should use to build your app. You need to
-     * download the build tools using the SDK Manager.
-     *
-     * This property is optional because the plugin uses a recommended version of
-     * the build tools by default.
+     * buildToolsVersion은 Gradle이 앱을 빌드하는 데 사용해야하는 SDK 빌드 도구, 명령 줄 유틸리티 및 컴파일러의 버전을 지정합니다. 
+     * SDK Manager를 사용하여 빌드 도구를 다운로드해야합니다.
+     * 플러그인은 기본적으로 추천되는 빌드 툴 버전을 사용하기 때문에 이 속성은 선택입니다.
      */
 
     buildToolsVersion = "30.0.2"
