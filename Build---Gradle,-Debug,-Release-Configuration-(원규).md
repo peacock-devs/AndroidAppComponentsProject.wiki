@@ -111,4 +111,221 @@ allprojects {
 
 ```
 
+# 프로젝트 범위 프로퍼티 설정
+여러 모듈을 포함하는 Android 프로젝트의 경우 프로젝트 수준에서 특정 속성을 정의하고 모든 모듈에서 공유하는 것이 유용 할 수 있습니다. 최상위 build.gradle 파일의 ext 블록에 추가 속성을 추가하여이를 수행 할 수 있습니다.
 
+```kotlin
+buildscript {...}
+
+allprojects {...}
+
+// The extra object can be used for custom properties and makes them available to all
+// modules in the project.
+// The following are only a few examples of the types of properties you can define.
+extra["compileSdkVersion"] = 28
+// You can also create properties to specify versions for dependencies.
+// Having consistent versions between modules can avoid conflicts with behavior.
+extra["supportLibVersion"] = "28.0.0"
+...
+}
+...
+
+동일한 프로젝트의 모듈에서 이러한 속성에 액세스하려면 모듈의 build.gradle 파일에서 다음 구문을 사용합니다 (아래 섹션에서이 파일에 대해 자세히 알아볼 수 있음).
+
+```kotlin
+android {
+    // Use the following syntax to access properties you defined at the project level:
+    // rootProject.extra["property_name"]
+    compileSdkVersion(rootProject.extra["sdkVersion"])
+
+    // Alternatively, you can access properties using a type safe delegate:
+    val sdkVersion: Int by rootProject.extra
+    ...
+    compileSdkVersion(sdkVersion)
+}
+...
+dependencies {
+    implementation("com.android.support:appcompat-v7:${rootProject.ext.supportLibVersion}")
+    ...
+}
+
+```
+
+# 모듈 레벨 빌드 파일
+
+각 project / module / 디렉터리에있는 모듈 수준 build.gradle 파일을 사용하면 해당 파일이있는 특정 모듈에 대한 빌드 설정을 구성 할 수 있습니다. 이러한 빌드 설정을 구성하면 추가 빌드 유형과 같은 사용자 지정 패키징 옵션을 제공 할 수 있습니다. 및 제품 버전, 기본 / 앱 매니페스트 또는 최상위 build.gradle 파일의 설정을 재정의합니다.
+
+이 샘플 Android 앱 모듈 build.gradle 파일은 알아야 할 몇 가지 기본 DSL 요소 및 설정을 설명합니다.
+
+```kotlin
+/**
+ * The first section in the build configuration applies the Android plugin for
+ * Gradle to this build and makes the android block available to specify
+ * Android-specific build options.
+ */
+
+plugins {
+    id("com.android.application")
+}
+
+/**
+ * The android block is where you configure all your Android-specific
+ * build options.
+ */
+
+android {
+
+    /**
+     * compileSdkVersion specifies the Android API level Gradle should use to
+     * compile your app. This means your app can use the API features included in
+     * this API level and lower.
+     */
+
+    compileSdkVersion(28)
+
+    /**
+     * buildToolsVersion specifies the version of the SDK build tools, command-line
+     * utilities, and compiler that Gradle should use to build your app. You need to
+     * download the build tools using the SDK Manager.
+     *
+     * This property is optional because the plugin uses a recommended version of
+     * the build tools by default.
+     */
+
+    buildToolsVersion = "30.0.2"
+
+    /**
+     * The defaultConfig block encapsulates default settings and entries for all
+     * build variants, and can override some attributes in main/AndroidManifest.xml
+     * dynamically from the build system. You can configure product flavors to override
+     * these values for different versions of your app.
+     */
+
+    defaultConfig {
+
+        /**
+         * applicationId uniquely identifies the package for publishing.
+         * However, your source code should still reference the package name
+         * defined by the package attribute in the main/AndroidManifest.xml file.
+         */
+
+        applicationId = "com.example.myapp"
+
+        // Defines the minimum API level required to run the app.
+        minSdkVersion(15)
+
+        // Specifies the API level used to test the app.
+        targetSdkVersion(28)
+
+        // Defines the version number of your app.
+        versionCode = 1
+
+        // Defines a user-friendly version name for your app.
+        versionName "1.0"
+    }
+
+    /**
+     * The buildTypes block is where you can configure multiple build types.
+     * By default, the build system defines two build types: debug and release. The
+     * debug build type is not explicitly shown in the default build configuration,
+     * but it includes debugging tools and is signed with the debug key. The release
+     * build type applies Proguard settings and is not signed by default.
+     */
+
+    buildTypes {
+
+        /**
+         * By default, Android Studio configures the release build type to enable code
+         * shrinking, using minifyEnabled, and specifies the default Proguard rules file.
+         */
+
+        getByName("release") {
+            minifyEnabled = true // Enables code shrinking for the release build type.
+            proguardFiles(
+                getDefaultProguardFile("proguard-android.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    /**
+     * The productFlavors block is where you can configure multiple product flavors.
+     * This allows you to create different versions of your app that can
+     * override the defaultConfig block with their own settings. Product flavors
+     * are optional, and the build system does not create them by default.
+     *
+     * This example creates a free and paid product flavor. Each product flavor
+     * then specifies its own application ID, so that they can exist on the Google
+     * Play Store, or an Android device, simultaneously.
+     *
+     * If you declare product flavors, you must also declare flavor dimensions
+     * and assign each flavor to a flavor dimension.
+     */
+
+    flavorDimensions = "tier"
+    productFlavors {
+        create("free") {
+            dimension = "tier"
+            applicationId = "com.example.myapp.free"
+        }
+
+        create("paid") {
+            dimension = "tier"
+            applicationId = "com.example.myapp.paid"
+        }
+    }
+}
+
+/**
+ * The dependencies block in the module-level build configuration file
+ * specifies dependencies required to build only the module itself.
+ * To learn more, go to Add build dependencies.
+ */
+
+dependencies {
+    implementation(project(":lib"))
+    implementation("com.android.support:appcompat-v7:28.0.0")
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+}
+```
+
+# Gradle 속성 파일
+또한 Gradle에는 루트 프로젝트 디렉터리에 있는 두 개의 속성 파일이 포함되며 이 파일을 이용하여 Gradle 빌드 툴킷 자체의 설정을 지정할 수 있습니다.
+
+## gradle.properties
+ 이 파일에서는 프로젝트 범위의 Gradle 설정을 구성할 수 있습니다(예: Gradle 데몬의 최대 힙 크기). 자세한 내용은 빌드 환경을 참조하세요.
+
+## local.properties
+다음을 포함하여 빌드 시스템의 로컬 환경 속성을 구성합니다.
+* ndk.dir - NDK 경로. 이 속성은 지원 중단되었습니다. 다운로드한 모든 NDK 버전은 Android SDK 디렉터리의 ndk 디렉터리에 설치됩니다.
+* sdk.dir - SDK의 경로
+* cmake.dir - CMake 경로
+* ndk.symlinkdir - Android 스튜디오 3.5 이상에서 NDK 심볼릭 링크를 만듭니다. 이 링크는 설치된 NDK 경로보다 짧을 수 있습니다.
+
+# 소스 세트
+Android 스튜디오는 논리적으로 각 모듈의 소스 코드와 리소스를 소스 세트로 그룹화합니다. 모듈의 main/ 소스 세트에는 모든 빌드 변형에 사용되는 코드와 리소스가 포함됩니다. 추가적인 소스 세트 디렉터리는 선택사항이며, 새 빌드 변형을 구성할 때 Android 스튜디오에서 자동으로 만드는 것은 아닙니다. 그러나 main/과 유사한 소스 세트를 생성하면, Gradle이 특정 앱 버전을 빌드할 때만 사용해야 하는 파일과 리소스를 쉽게 구성할 수 있습니다.
+
+## src/main/
+이 소스 세트에는 모든 빌드 변형에 공통인 코드와 리소스가 포함됩니다.
+## src/buildType/
+특정 빌드 유형에 관한 코드와 리소스만 포함하려면 이 소스 세트를 생성합니다.
+## src/productFlavor/
+특정 제품 버전에 관한 코드와 리소스만 포함하려면 이 소스 세트를 생성합니다.
+> 참고: 여러 제품 버전을 결합하도록 빌드를 구성하는 경우 버전 차원 간에 제품 버전의 각 조합에 관한 소스 세트 디렉터리를 생성할 수 있습니다(예: src/productFlavor1ProductFlavor2/).
+
+## src/productFlavorBuildType/
+특정 빌드 변형에 관한 코드와 리소스만 포함하려면 이 소스 세트를 생성합니다.
+예를 들어, 'fullDebug' 버전의 앱을 생성하기 위해 빌드 시스템은 다음 소스 세트에서 코드, 설정 및 리소스를 병합합니다.
+
+* src/fullDebug/(빌드 변형 소스 세트)
+* src/debug/(빌드 유형 소스 세트)
+* src/full/(제품 버전 소스 세트)
+* src/main/(기본 소스 세트)
+
+> 참고: Android 스튜디오에서 새 파일이나 디렉터리를 만들 경우, File > New 메뉴 옵션을 사용하여 특정 소스 세트의 파일이나 디렉터리를 만들 수 있습니다. 선택할 수 있는 소스 세트는 빌드 구성을 기준으로 하며, 필수 디렉터리가 아직 없는 경우 Android 스튜디오가 자동으로 생성합니다.
+
+서로 다른 소스 세트에서 동일한 파일의 서로 다른 버전을 포함하는 경우, Gradle은 다음 우선순위에 따라 사용할 파일을 결정합니다(왼쪽의 소스 세트가 오른쪽 소스 세트의 파일 및 설정을 재정의함).
+
+> 빌드 변형 > 빌드 유형 > 제품 버전 > 기본 소스 세트 > 라이브러리 종속 항목
+
+이렇게 하면 Gradle은 개발자가 빌드하려는 빌드 변형에 관련된 파일을 사용할 수 있으며, 앱의 다른 버전에 공통되는 활동, 애플리케이션 로직 및 리소스를 재사용할 수 있습니다. 여러 매니페스트를 병합할 때, Gradle은 동일한 우선순위를 사용하므로 각 빌드 변형은 최종 매니페스트에서 다양한 구성요소 또는 권한을 정의할 수 있습니다. 맞춤 소스 세트 만들기에 관한 자세한 내용은 빌드 변형 소스 세트 만들기를 참조하세요.
