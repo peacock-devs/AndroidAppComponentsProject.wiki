@@ -23,7 +23,6 @@ b. 외부에서 릴리스하려는 앱의 릴리스 버전을 빌드하는 경�
 빌드유형 예시 
 <img width="677" alt="빌드유형 예시" src="https://user-images.githubusercontent.com/44129630/121759801-7f6cc380-cb62-11eb-92bd-7b98f5c395b9.png">
 
-
 **Product flavors**
 - 앱의 무료 및 유료 버전과 같이 사용자에게 출시 할 수있는 다양한 버전의 앱을 나타냄  
 - 모든 버전의 앱에 공통적 인 부분을 공유하고 재사용하면서 다양한 코드와 리소스를 사용하도록 제품 버전을 사용자 지정 가능  
@@ -56,10 +55,7 @@ b. 외부에서 릴리스하려는 앱의 릴리스 버전을 빌드하는 경�
 - 특정 화면 밀도 또는 ABI (애플리케이션 바이너리 인터페이스)에 필요한 코드와 리소스 만 포함하는 다양한 APK를 자동으로 빌드  
 
 
-
-
 ***
-
 https://gradle.org/   
 https://developer.android.com/studio/build   
 https://developer.android.com/studio/build/build-variants#build-types  
