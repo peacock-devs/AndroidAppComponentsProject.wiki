@@ -25,6 +25,18 @@ b. 외부에서 릴리스하려는 앱의 릴리스 버전을 빌드하는 경�
 
 
 **Product flavors**
+- 앱의 무료 및 유료 버전과 같이 사용자에게 출시 할 수있는 다양한 버전의 앱을 나타냄  
+- 모든 버전의 앱에 공통적 인 부분을 공유하고 재사용하면서 다양한 코드와 리소스를 사용하도록 제품 버전을 사용자 지정 가능  
+
+**Build variants**
+
+
+**Manifest entries**
+- Build variants 구성에서 매니페스트 파일의 일부 속성 값을 지정 가능  
+- 매니페스트 파일의 기존 값을 재정의 가능  
+- apk 파일에 서로 다른 애플리케이션 이름, 최소 SDK 버전 또는 대상 SDK 버전이있는 모듈에 대해 여러 APK를 생성하려는 경우에 유용  
+- [매니페스트 merge](https://developer.android.com/studio/build/manifest-merge)
+
 
 
 ***
@@ -32,3 +44,4 @@ b. 외부에서 릴리스하려는 앱의 릴리스 버전을 빌드하는 경�
 https://gradle.org/
 https://developer.android.com/studio/build  
 https://developer.android.com/studio/build/build-variants#build-types  
+https://developer.android.com/studio/build/build-variants#product-flavors
