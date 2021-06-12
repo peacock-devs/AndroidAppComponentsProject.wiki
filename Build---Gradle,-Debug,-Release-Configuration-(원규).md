@@ -71,7 +71,8 @@ APK를 축소 및 난도 처리하고 릴리즈 키로 서명하는 릴리즈 �
 [매니페스트 설정 병합](https://developer.android.com/studio/build/manifest-merge?hl=ko)
 
 **Dependencies**  
-빌드 시스템은 로컬 파일 시스템과 원격 저장소에서 프로젝트 종속 항목을 관리합니다. 이렇게 하면 종속 항목의 바이너리 패키지를 수동으로 검색하여 다운로드하고 프로젝트 디렉터리에 복사할 필요가 없습니다.
+- 빌드 시스템은 로컬 파일 시스템과 원격 저장소에서 프로젝트 종속 항목을 관리
+- 이렇게 하면 종속 항목의 바이너리 패키지를 수동으로 검색하여 다운로드하고 프로젝트 디렉터리에 복사할 필요없음  
 [빌드 종속 항목 추가방법](https://developer.android.com/studio/build/dependencies?hl=ko)
 
 **Signing**  
@@ -80,15 +81,17 @@ APK를 축소 및 난도 처리하고 릴리즈 키로 서명하는 릴리즈 �
 [앱 서명 방법](https://developer.android.com/studio/publish/app-signing?hl=ko)
 
 **Code and resource shrinking**  
-빌드 시스템을 사용하여 각 빌드 변형을 위한 다양한 ProGuard 규칙 파일을 지정할 수 있습니다. 앱을 빌드할 때 빌드 시스템은 R8과 같이 기본 제공되는 축소 도구를 사용하여 코드와 리소스를 축소하는 데 적절한 규칙 세트를 적용합니다.
+빌드 시스템을 사용하여 각 빌드 변형을 위한 다양한 ProGuard 규칙 파일을 지정 가능
+앱을 빌드할 때 빌드 시스템은 R8과 같이 기본 제공되는 축소 도구를 사용하여 코드와 리소스를 축소하는 데 적절한 규칙 세트를 적용
 [코드 및 리소스 축소 방법](https://developer.android.com/studio/build/shrink-code?hl=ko)
 
 **Multiple APK support**  
-빌드 시스템으로 특정 화면 밀도나 Application Binary Interface(ABI)에 필요한 코드와 리소스만 포함된 다양한 APK를 자동으로 빌드할 수 있습니다.
+빌드 시스템으로 특정 화면 밀도나 Application Binary Interface(ABI)에 필요한 코드와 리소스만 포함된 다양한 APK를 자동으로 빌드 가능 
 [다중 APK 빌드 방법](https://developer.android.com/studio/build/configure-apk-splits?hl=ko)
 
 # settings.gradle
-프로젝트 루트 디렉토리에 위치하며 Gradle이 앱을 빌드할때 어떤 모듈을 포함해야하는지 알려준다. 대부분의 프로젝트는 다음과 같다.
+프로젝트 루트 디렉토리에 위치하며 Gradle이 앱을 빌드할때 어떤 모듈을 포함해야하는지 알려줌. 
+대부분의 프로젝트는 다음과 같다.
 ```kotlin
 include(":app")
 ```
