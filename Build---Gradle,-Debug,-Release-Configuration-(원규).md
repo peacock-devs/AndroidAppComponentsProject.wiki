@@ -49,30 +49,30 @@ b. 외부에서 릴리스하려는 앱의 릴리스 버전을 빌드하는 경�
 APK를 축소 및 난도 처리하고 릴리즈 키로 서명하는 릴리즈 빌드 유형.
 [빌드 유형 구성방법](https://developer.android.com/studio/build/build-variants?hl=ko#build-types)
 
-## 제품 버전
+**Product flavors**  
 제품 버전은 앱의 무료 및 유료 버전과 같이 개발자가 사용자에게 출시할 수 있는 앱의 여러 버전을 의미합니다. 제품 버전을 맞춤설정하여 다양한 코드와 리소스를 사용하면서 앱의 모든 버전에 공통되는 부분을 공유 및 재사용할 수 있습니다. 제품 버전은 선택사항이고 수동으로 만들어야 합니다. 다양한 버전의 앱을 생성하려면, 제품 버전 구성 방법에 관해 알아보세요.
 [제품 버전 구성방법](https://developer.android.com/studio/build/build-variants?hl=ko#product-flavors)
 
-## 빌드 변형
+**Build variants**
 위에 빌드 유형과 제품 버전을 조합하여 구성한다.
 [빌드 변형 구성 방법](https://developer.android.com/studio/build/build-variants?hl=ko)
 
-## 매니페스트 항목
+**Manifest entries**
 빌드 변형 구성에서 매니페스트 파일의 일부 속성 값을 지정할 수 있습니다. 이 빌드 값은 매니페스트 파일의 기존 값을 재정의합니다. 이는 모듈에 여러 개의 APK를 생성하려는 경우 각 APK 파일의 애플리케이션 이름이 다르거나, 최소 SDK 버전 또는 타겟 SDK 버전이 다를 때 유용합니다. 여러 개의 매니페스트가 존재하는 경우 Gradle은 매니페스트 설정을 병합합니다.
 [매니페스트 설정 병합](https://developer.android.com/studio/build/manifest-merge?hl=ko)
 
-## 종속 항목
+**Dependencies**
 빌드 시스템은 로컬 파일 시스템과 원격 저장소에서 프로젝트 종속 항목을 관리합니다. 이렇게 하면 종속 항목의 바이너리 패키지를 수동으로 검색하여 다운로드하고 프로젝트 디렉터리에 복사할 필요가 없습니다.
 [빌드 종속 항목 추가방법](https://developer.android.com/studio/build/dependencies?hl=ko)
 
-## 서명
+**Signing**
 [앱 서명 방법](https://developer.android.com/studio/publish/app-signing?hl=ko)
 
-## 코드 및 리소스 축소
+**Code and resource shrinking**  
 빌드 시스템을 사용하여 각 빌드 변형을 위한 다양한 ProGuard 규칙 파일을 지정할 수 있습니다. 앱을 빌드할 때 빌드 시스템은 R8과 같이 기본 제공되는 축소 도구를 사용하여 코드와 리소스를 축소하는 데 적절한 규칙 세트를 적용합니다.
 [코드 및 리소스 축소 방법](https://developer.android.com/studio/build/shrink-code?hl=ko)
 
-## 다중 APK 지원
+**Multiple APK support**
 빌드 시스템으로 특정 화면 밀도나 Application Binary Interface(ABI)에 필요한 코드와 리소스만 포함된 다양한 APK를 자동으로 빌드할 수 있습니다.
 [다중 APK 빌드 방법](https://developer.android.com/studio/build/configure-apk-splits?hl=ko)
 
