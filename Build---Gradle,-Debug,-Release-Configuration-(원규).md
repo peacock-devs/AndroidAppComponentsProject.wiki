@@ -1,3 +1,28 @@
+# Gradle
+
+> Gradle is a build automation tool for multi-language software development. It controls the development process in the tasks of compilation and packaging to testing, deployment, and publishing. Supported languages include Java (Kotlin, Groovy, Scala), C/C++, and JavaScript.[2]  
+> -- Wikipedia
+
+> Gradle is a build tool with a focus on build automation and support for multi-language development. If you are building, testing, publishing, and deploying software on any platform, Gradle offers a flexible model that can support the entire development lifecycle from compiling and packaging code to publishing web sites. Gradle has been designed to support build automation across multiple languages and platforms including Java, Scala, Android, Kotlin, C/C++, and Groovy, and is closely integrated with development tools and continuous integration servers including Eclipse, IntelliJ, and Jenkins.  
+> -- Gradle Official 
+
+Ant와 Maven과 같은 이전 세대 빌드 도구의 단점을 보완하고 장점을 취합하여 만든 오픈소스로 공개된 빌드 도구이다. 
+
+** Build automation : Build automation is the process of automating the creation of a software build and the associated processes including: compiling computer source code into binary code, packaging binary code, and running automated tests.
+👉 소프트웨어 빌드 생성과 이와 관련된 처리들(소스 코드를 바이너리 코드로 컴파일하고, 바이너리 코드를 패키징하고, 자동화 테스트를 돌리는 등)을 자동화하는 프로세스
+
+### 특징
+
+- Gradle 빌드 스크립트는 Groovy 또는 Kotlin DSL 로 쓰여질 수 있다.
+
+### Maven 과의 차이
+
+- [https://gradle.org/maven-vs-gradle/](https://gradle.org/maven-vs-gradle/)
+
+<br/>
+
+
+
 # 안드로이드 빌드
 Android 빌드 시스템은 앱 리소스 및 소스 코드를 컴파일하고 개발자가 테스트, 구축, 서명 및 배포할 수 있는 APK로 패키징합니다. Android 스튜디오는 고급 빌드 툴킷인 Gradle을 사용하여 빌드 프로세스를 자동화하고 관리하는 한편, 개발자가 유연한 맞춤형 빌드 구성을 정의할 수 있게 해줍니다. 각 빌드 구성에서는 자체 코드 및 리소스 세트를 정의할 수 있고 모든 앱 버전에 공통되는 부분을 재사용하기도 합니다. Gradle용 Android 플러그인은 빌드 툴킷과 함께 작동하여 Android 애플리케이션을 빌드하고 테스트하는 데 필요한 특정 프로세스와 구성 가능한 설정을 제공합니다.
 
