@@ -38,10 +38,29 @@ b. 외부에서 릴리스하려는 앱의 릴리스 버전을 빌드하는 경�
 - [매니페스트 merge](https://developer.android.com/studio/build/manifest-merge)
 
 
+**Dependencies**
+- 빌드 시스템은 로컬 파일 시스템 및 원격 저장소에서 프로젝트 종속성을 관리   
+- 종속성의 바이너리 패키지를 수동으로 검색, 다운로드 및 프로젝트 디렉터리로 복사 할 필요가 없음  
+
+**Signing**
+- 빌드 구성에서 서명 설정을 지정할 수 있으며 빌드 프로세스 중에 APK에 자동으로 서명됨  
+- 빌드시 암호 프롬프트를 방지하기 위해 알려진 자격 증명을 사용하여 기본 키와 인증서로 디버그 버전에 서명  
+
+**Code and resource shrinking**  
+- 각 빌드 변형에 대해 서로 다른 ProGuard 규칙 파일 지정 가능  
+- R8과 같은 기본 제공 축소 도구를 사용 하여 코드 및 리소스 를 축소하는 적절한 규칙 집합을 적용  
+
+**Multiple APK support**
+- 특정 화면 밀도 또는 ABI (애플리케이션 바이너리 인터페이스)에 필요한 코드와 리소스 만 포함하는 다양한 APK를 자동으로 빌드  
+
+
+
 
 ***
 
-https://gradle.org/
-https://developer.android.com/studio/build  
+https://gradle.org/   
+https://developer.android.com/studio/build   
 https://developer.android.com/studio/build/build-variants#build-types  
-https://developer.android.com/studio/build/build-variants#product-flavors
+https://developer.android.com/studio/build/build-variants#product-flavors  
+https://developer.android.com/studio/build/dependencies 
+https://developer.android.com/studio/build/configure-apk-splits  
