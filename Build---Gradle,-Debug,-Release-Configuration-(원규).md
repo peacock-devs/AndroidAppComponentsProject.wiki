@@ -50,15 +50,24 @@ APK를 축소 및 난도 처리하고 릴리즈 키로 서명하는 릴리즈 �
 [빌드 유형 구성방법](https://developer.android.com/studio/build/build-variants?hl=ko#build-types)
 
 **Product flavors**  
-제품 버전은 앱의 무료 및 유료 버전과 같이 개발자가 사용자에게 출시할 수 있는 앱의 여러 버전을 의미합니다. 제품 버전을 맞춤설정하여 다양한 코드와 리소스를 사용하면서 앱의 모든 버전에 공통되는 부분을 공유 및 재사용할 수 있습니다. 제품 버전은 선택사항이고 수동으로 만들어야 합니다. 다양한 버전의 앱을 생성하려면, 제품 버전 구성 방법에 관해 알아보세요.
+- 제품 버전은 앱의 무료 및 유료 버전과 같이 개발자가 사용자에게 출시할 수 있는 앱의 여러 버전을 의미합니다. 제품 버전을 맞춤설정하여 다양한 코드와 리소스를 사용하면서 앱의 모든 버전에 공통되는 부분을 공유 및 재사용가능 
+- 제품 버전은 선택사항이고 수동으로 만들어야함  
 [제품 버전 구성방법](https://developer.android.com/studio/build/build-variants?hl=ko#product-flavors)
 
 **Build variants**  
-위에 빌드 유형과 제품 버전을 조합하여 구성한다.
+- 위에 빌드 유형과 제품 버전을 조합하여 구성한다.
+- 빌드 할 수있는 앱의 다른 버전을 나타냄  
+(ex - 제한된 콘텐츠 세트가 포함 된 무료 앱 버전과 더 많은 콘텐츠가 포함 된 유료 버전)
+(ex - API 수준 또는 기타 기기 변형에 따라 다양한 기기를 대상으로하는 다양한 버전의 앱을 빌드 가능)  
 [빌드 변형 구성 방법](https://developer.android.com/studio/build/build-variants?hl=ko)
 
 **Manifest entries**  
-빌드 변형 구성에서 매니페스트 파일의 일부 속성 값을 지정할 수 있습니다. 이 빌드 값은 매니페스트 파일의 기존 값을 재정의합니다. 이는 모듈에 여러 개의 APK를 생성하려는 경우 각 APK 파일의 애플리케이션 이름이 다르거나, 최소 SDK 버전 또는 타겟 SDK 버전이 다를 때 유용합니다. 여러 개의 매니페스트가 존재하는 경우 Gradle은 매니페스트 설정을 병합합니다.
+- 빌드 변형 구성에서 매니페스트 파일의 일부 속성 값을 지정할 수 있습니다. 이 빌드 값은 매니페스트 파일의 기존 값을 재정의
+- 모듈에 여러 개의 APK를 생성하려는 경우 각 APK 파일의 애플리케이션 이름이 다르거나, 최소 SDK 버전 또는 타겟 SDK 버전이 다를 때 유용합니다. 여러 개의 매니페스트가 존재하는 경우 
+  Gradle은 매니페스트 설정을 병합합니다.
+- Build variants 구성에서 매니페스트 파일의 일부 속성 값을 지정 가능  
+- 매니페스트 파일의 기존 값을 재정의 가능  
+- apk 파일에 서로 다른 애플리케이션 이름, 최소 SDK 버전 또는 대상 SDK 버전이있는 모듈에 대해 여러 APK를 생성하려는 경우에 유용  
 [매니페스트 설정 병합](https://developer.android.com/studio/build/manifest-merge?hl=ko)
 
 **Dependencies**  
@@ -66,6 +75,8 @@ APK를 축소 및 난도 처리하고 릴리즈 키로 서명하는 릴리즈 �
 [빌드 종속 항목 추가방법](https://developer.android.com/studio/build/dependencies?hl=ko)
 
 **Signing**  
+- 빌드 구성에서 서명 설정을 지정할 수 있으며 빌드 프로세스 중에 APK에 자동으로 서명됨  
+- 빌드시 암호 프롬프트를 방지하기 위해 알려진 자격 증명을 사용하여 기본 키와 인증서로 디버그 버전에 서명  
 [앱 서명 방법](https://developer.android.com/studio/publish/app-signing?hl=ko)
 
 **Code and resource shrinking**  
