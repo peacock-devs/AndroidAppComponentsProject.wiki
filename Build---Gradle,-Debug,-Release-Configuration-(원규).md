@@ -341,3 +341,11 @@ Android 스튜디오는 논리적으로 각 모듈의 소스 코드와 리소스
 > 빌드 변형 > 빌드 유형 > 제품 버전 > 기본 소스 세트 > 라이브러리 종속 항목
 
 이렇게 하면 Gradle은 개발자가 빌드하려는 빌드 변형에 관련된 파일을 사용할 수 있으며, 앱의 다른 버전에 공통되는 활동, 애플리케이션 로직 및 리소스를 재사용할 수 있습니다. 여러 매니페스트를 병합할 때, Gradle은 동일한 우선순위를 사용하므로 각 빌드 변형은 최종 매니페스트에서 다양한 구성요소 또는 권한을 정의할 수 있습니다. 맞춤 소스 세트 만들기에 관한 자세한 내용은 빌드 변형 소스 세트 만들기를 참조하세요.
+
+***
+https://gradle.org/   
+https://developer.android.com/studio/build   
+https://developer.android.com/studio/build/build-variants#build-types  
+https://developer.android.com/studio/build/build-variants#product-flavors  
+https://developer.android.com/studio/build/dependencies 
+https://developer.android.com/studio/build/configure-apk-splits  
