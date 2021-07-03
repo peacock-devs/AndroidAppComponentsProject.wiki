@@ -5,7 +5,13 @@
 데몬 스레드는 주 스레드의 작업을 돕는 보조적인 역할을 수행하는 스레드.
 
 스레드는 각자의 작업이 끝날 때 까지 계속해서 작업을 하게 되어 있다.
-BUT, 데몬 스레드는 주(메인) 스레드가 종료될 때 같이 종료되는 점을 이용한 자식 스레드. 
+BUT, **데몬 스레드는 주(메인) 스레드가 종료될 때 같이 종료되는 점을 이용한 자식 스레드**. 
+
+아래와 같이 스레드 생성 시 true / false 를 설정해줄 수 있다. 디폴트 값은 false.
+```
+val thread = Thread()
+thread.isDaemon = true
+```
 
 ![image](https://user-images.githubusercontent.com/24906264/123498892-9f75aa00-d66d-11eb-98e0-fd3c49ec3d76.png)
 
