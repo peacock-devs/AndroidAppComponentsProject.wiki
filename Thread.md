@@ -421,7 +421,7 @@ IntentService는 요청시 비동기 요청을 처리합니다. 서비스가 여
 ***
 
 ### Reference 
-https://developer.android.com/guide/background?hl=ko
-https://developer.android.com/guide/background/threading?hl=ko
-https://developer.android.com/topic/performance/background-optimization?hl=ko
-https://recipes4dev.tistory.com/category/ANDROID%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/THREAD
+* https://developer.android.com/guide/background?hl=ko
+* https://developer.android.com/guide/background/threading?hl=ko
+* https://developer.android.com/topic/performance/background-optimization?hl=ko
+* https://recipes4dev.tistory.com/category/ANDROID%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/THREAD
