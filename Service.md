@@ -82,3 +82,16 @@ class MyIntentService : IntentService("MyIntentService") {
 }
 ``` 
 
+## IntentService
+서비스의 서브클래스다.
+
+서비스는 앱이 종료된 이후에 작업이 필요할때 유용하다.
+서비스는 백그라운드에서 오랬동안 실행될 수 있다. 
+
+인텐트 서비스는 일반 서비스와 동일한 방식으로 시작됩니다 (메인 스레드에서 startService ()를 호출하여). onStartCommand ()가 아닌 onHandleIntent ()에서 각 인 텐트를 처리합니다. 작업자 스레드를 사용하고 작업이 부족하면 자체적으로 중지됩니다. 이를 사용하려면 IntentService를 확장하고 onHandleIntent ()를 구현해야합니다.
+참고 : IntentService는 단일 작업자 스레드에서 실행되는 반면 Service는 기본 스레드에서 실행됩니다. 한 번에 하나의 요청 만 처리됩니다.
+IntentService에는 Android 8.0 (API 레벨 26)에 적용되는 모든 백그라운드 실행 제한이 적용됩니다. 대부분의 경우 Android 8.0 이상에서 실행할 때 서비스 대신 작업을 사용하는 JobIntentService를 사용하는 것이 좋습니다.
+
+IntentService는 요청시 비동기 요청을 처리합니다. 서비스가 여러 요청을 동시에 처리 할 필요가없는 경우 가장 좋은 옵션입니다.
+
+
