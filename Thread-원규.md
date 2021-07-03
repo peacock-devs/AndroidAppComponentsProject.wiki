@@ -334,4 +334,5 @@ IntentService에는 Android 8.0 (API 레벨 26)에 적용되는 모든 백그라
 IntentService는 요청시 비동기 요청을 처리합니다. 서비스가 여러 요청을 동시에 처리 할 필요가없는 경우 가장 좋은 옵션입니다.
 
 
-[래퍼런스](https://recipes4dev.tistory.com/category/ANDROID%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/THREAD)
+
+https://recipes4dev.tistory.com/category/ANDROID%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/THREAD
