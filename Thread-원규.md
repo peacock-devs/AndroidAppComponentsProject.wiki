@@ -155,5 +155,182 @@ MainThread에는 내부적으로 Looper를 가지고 있고, 그 안에는 Messa
 		○ 한 Thread가 공유된 Process 자원을 변경하면, 다른 Thread들도 변경 결과를 즉시 볼 수 있습니다.
 
 
+## 핸들러를 통한 스레드간 통신
+![image](https://user-images.githubusercontent.com/39053068/124339557-46b48d00-dbea-11eb-8ae7-94fcccc40f1b.png)
+1. 핸들러에 있는 sendMessage()를 통해서 Message(=작업)를 전달합니다.
+2. 그럼 핸들러는 Message Queue에 차례대로 넣습니다.
+3. 그럼 Looper가 Message Queue로부터 하나씩 Message를 뽑아서 핸들러로 전달합니다.
+4. Looper로부터 전달받은 메시지는 handleMessage()를 통해서 작업을 하게 됩니다.
+
+
+## 루퍼(Looper)
+루퍼는 스레드당 하나씩 밖에 가질 수 없고, 루퍼는 Message Queue가 비어 있는 동안 아무 행동도 하지 않고, 메시지가 들어오면 해당 메시지를 꺼내 적절한 Handler로 전달합니다. 기본적으로 새로 생성한 스레드는 루퍼를 가지지 않고 Looper.prepare() 메서드를 호출해야지 Looper가 생성이 됩니다.
+루퍼는 무한히 실행되는 메시지 루프를 통해 큐에 메시지가 들어오는지 감시하며 들어온 메시지를 처리할 핸들러를 찾아서 handleMessage()를 호출합니다.
+
+## 핸들러 스레드(Handler Thread)
+메인 Thread는 기본적으로 Looper가 생성되어 있지만, 일반적으로 새로 생성된 Thread는 Looper를 가지고 있지 않아 메시지를 받을 수 없습니다. 이때 메시지를 받기 위해서는 Looper.prepare()메서드와 Looper.loop()에서드를 통해 Looper를 생성하고 메시지를 받을 수 있습니다. 이를 쉽게 이용하기 위한 HandlerThread는 Thread를 상속하고 자동으로 Looper.prepare()와 Looper.loop()를 실행하여 개별 Looper를 가지는 내부에서 무한루프를 도는 백그라운드 스레드입니다.
+백그라운드에서 어떤 작업을 처리해야하는데, 순차적으로 처리를 해야한다면 이용할 수 있는 클래스입니다.
+
+> 스레드란, 프로세스 내에서 "순차적으로 실행되는 실행 흐름"의 최소 단위를 말합니다. 프로그램의 main() 함수로부터 시작되는 최초 실행 흐름 또한 하나의 스레드이며, 이를 메인 스레드라고 부릅니다.
+안드로이드 앱에서 메인 스레드는 메시지 큐(Message Queue) 수신을 대기하는 루프를 실행하며, 사용자 입력과 시스템 이벤트, 화면 그리기 등의 메시지가 수신되면 각 메시지에 매핑된 핸들러의 메서드를 실행합니다.
+
+## 메시지. (Message, android.os.Message)
+
+스레드 통신에서 핸들러를 사용하여 데이터를 보내기 위해서는, 데이터 종류를 식별할 수 있는 식별자와 실질적인 데이터를 저장한 객체, 그리고 추가 정보를 전달할 객체가 필요합니다. 즉, 전달할 데이터를 한 곳에 저장하는 역할을 하는 클래스가 필요한데요, 이 역할을 하는 클래스가 바로 Message 클래스입니다. ( https://developer.android.com/reference/android/os/Message)
+하나의 데이터를 보내기 위해서는 한 개의 Message 인스턴스가 필요하며, 일단 데이터를 담은 Message 객체를 핸들러로 보내면 해당 객체는 핸들러와 연결된 메시지 큐(Message Queue)에 쌓이게 됩니다.
+
+## 메시지 큐. (MessageQueue, android.os.MessageQueue)
+메시지 큐(Message Queue)는 이름 그대로 Message 객체를 큐(Queue) 형태로 관리하는 자료 구조를 말합니다. 큐(Queue)라는 이름답게 FIFO(First In First Out) 방식으로 동작하기 때문에, 메시지는 큐에 들어온 순서에 따라 차례대로 저장됩니다. (First In). 그리고 가장 먼저 들어온 Message 객체부터 순서대로 처리됩니다. (First Out).( https://developer.android.com/reference/android/os/MessageQueue)
+안드로이드의 메시지 큐는 MessageQueue 클래스에 구현되어 있으며, 앱의 메인 스레드에서 기본적으로 사용되고 있습니다. 하지만 개발자가 MessageQueue 객체를 직접 참조하여 메시지를 전달하거나, 메시지를 가져와서 처리하지는 않습니다. 메시지 전달은 메시지 큐에 연결된 핸들러(Handler)를 통해서, 그리고 메시지 큐로부터 메시지를 꺼내고 처리하는 역할은 루퍼(Looper)가 수행하기 때문입니다.
+
+## 루퍼. (Looper, android.os.Looper)
+MessageQueue는 Message 객체 리스트를 관리하는 클래스일 뿐, 큐에 쌓인 메시지 처리를 위한 핸들러를 실행시키지는 않습니다. 메시지 루프, 즉, 메시지 큐로부터 메시지를 꺼내온 다음, 해당 메시지와 연결된 핸들러를 호출하는 역할은 루퍼(Looper)가 담당합니다. "루퍼(Looper)"라는 이름에서 알 수 있듯이, 메시지 처리를 위한 메시지 루프(Message loop)를 실행하는 것이죠. 
+
+안드로이드 앱의 메인 스레드에는 Looper 객체를 사용하여 메시지 루프를 실행하는 코드가 이미 구현되어 있고, 해당 루프 안에서 메시지 큐의 메시지를 꺼내어 처리하도록 만들어져 있습니다. 메인 스레드에서 메시지 루프와 관련된 코드를 개발자가 추가적으로 작성할 필요는 없는 것이죠. 개발자가 할 일은, 메인 스레드로 전달할 Message 객체를 구성하고, 스레드의 메시지 큐에 연결된 핸들러(Handler)를 통해 해당 메시지를 보내기만 하면 됩니다.
+
+
+##  핸들러(Handler, android.os.Handler)
+핸들러(Handler)는 스레드의 루퍼(Looper)와 연결된 메시지 큐로 메시지를 보내고 처리할 수 있게 만들어줍니다. 메인 스레드의 메시지 처리 흐름에서, 메시지 전달과 처리를 위해 개발자가 접근할 수 있는 창구 역할을 수행한다고 할 수 있죠.( https://developer.android.com/reference/android/os/Handler)
+
+스레드와 연관된 핸들러를 얻기 위해서는, 간단하게 new 키워드를 사용하여 Handler 클래스 인스턴스를 생성하기만 하면 됩니다. 그러면 새로운 Handler 인스턴스는 자동으로 해당 스레드와 메시지 큐에 연결(bound)되고, 그 시점부터 핸들러를 통해 메시지를 보내고 처리할 수 있게 됩니다.
+
+
+여기까지, 핸들러(Handler)를 통해 안드로이드 스레드 통신이 수행될 때 필요한, 메시지 전달 시스템을 구성하는 요소들에 대해 간략히 알아봤는데요. 이제 안드로이드에서 제공되는 핸들러(Handler)를 사용하여 스레드 통신을 구현하는 절차와, 핸들러가 제공하는 추가적인 기능에는 어떤 것들이 있는지 좀 더 자세하게 알아보도록 하겠습니다.
+
+핸들러(Handler)가 스레드의 메시지 큐(Message Queue)에 메시지(Message)를 보내거나, 수신된 메시지(Message)를 처리할 때 사용하는 클래스라고 설명했었는데요. 사실, 보다 정확한 표현을 위해서는, 여기에 한 가지가 더 추가되어야 합니다. 바로 Runnable 객체도 보낼 수 있다는 것이죠.
+
+![image](https://user-images.githubusercontent.com/39053068/124339612-9eeb8f00-dbea-11eb-945d-e7a9e62ec035.png)
+
+"핸들러(Handler)는 스레드의 메시지 큐(MessageQueue)와 관련된 Message 및 Runnable 객체를 보내고 처리할 수 있게 만들어준다"는 내용입니다. 그런데 여기서, Runnable 객체를 보낼 수 있다는 문장은, 구체적으로 무엇을 의미하는 걸까요? Message를 보내는 것과 Runnable을 보내는 것은 어떤 차이가 있는 걸까요?
+
+메시지(Message)와 핸들러(Hander)를 사용하여 스레드 통신을 수행하는 주 목적은, 핸들러를 통해 데이터를 전달하여, 전달된 데이터 처리를 위해 작성된 대상 스레드의 코드가 실행되도록 만드는 것입니다. 이를 위해, 메시지 객체(what, object, arg1, arg2, ...)에 값을 채워 수신 스레드의 핸들러에 보내고, 수신 측 스레드에서는 handleMessage() 메서드를 오버라이드하여 수신된 메시지 객체를 처리하기 위해 작성된 코드를 실행하는 것이죠.
+
+그런데 Message 객체를 사용하는 방법에는 조금 번거로운 절차가 필요합니다. 메시지에 저장된 데이터의 종류를 식별하기 위한 값을 상수로 정의해야 하고, handleMessage()에서는 상수 값에 따른 처리 코드를 조건 문으로 작성해야 합니다. 그리고 메시지를 보내는 측에서도, 전달할 데이터 종류에 따라 별도의 Message 객체를 구성하고 값을 채워 보내야 합니다. 오직, 대상 스레드에 작성된 코드를 실행하기 위해서 말이죠.
+
+여기서, 한 가지 질문을 던져 보겠습니다. 핸들러 사용의 주 목적이 대상 스레드의 코드를 실행하는 것이라면, 메시지를 통해 데이터를 전달하는 번거로운 과정을 거치지 말고, 그냥 "실행 코드"를 바로 보내면 되지 않을까요? 즉, 핸들러에 실행 코드가 담긴 객체를 보내고, 대상 스레드에서는 수신된 객체의 코드를 직접 실행하도록 만드는 것입니다.
+
+![image](https://user-images.githubusercontent.com/39053068/124339617-aa3eba80-dbea-11eb-878e-14ca5693599a.png)
+
+### Runnable 객체 전달 기능 구현
+
+```JAVA
+public class MainActivity extends AppCompatActivity {
+TextView clockTextView ;
+    private static Handler mHandler ;
+@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        // ... 코드 계속.
+mHandler = new Handler() ;
+// 핸들러로 전달할 runnable 객체. 수신 스레드 실행.
+        final Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                Calendar cal = Calendar.getInstance();
+                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss");
+                String strTime = sdf.format(cal.getTime());
+                clockTextView = findViewById(R.id.clock);
+                clockTextView.setText(strTime);
+            }
+        } ;
+// 새로운 스레드 실행 코드. 1초 단위로 현재 시각 표시 요청.
+        class NewRunnable implements Runnable {
+            @Override
+            public void run() {
+                while (true) {
+                    try {
+                        Thread.sleep(1000);
+                    } catch (Exception e) {
+                        e.printStackTrace() ;
+                    }
+                    mHandler.post(runnable) ;
+                }
+            }
+        }
+        NewRunnable nr = new NewRunnable() ;
+        Thread t = new Thread(nr) ;
+        t.start() ;
+    }
+}
+
+```
+메인스레드도 결국 핸들러 스레드다. 전 앱에 걸쳐 라이프싸이클이나 인풋이벤트나 다른 앱으로 부터 온 이벤트 콜백을 처리한다.
+
+메시지큐는 작업(메시지들,runnable)들의 목록이다. 안드로이드는 메인스레드에서 사용한다.
+루퍼와 헬들러와 함께 메시지큐는 안드로이드 스레딩에 부분이며 시스템 전반에 걸쳐 사용된다.
+
+메시지큐는 루퍼가 보낸 메시지 목록들을 가지고 있다. 핸들러 오브젝트가 루퍼와 연계해서 메시지큐에 메지시를 보낸다.
+
+루퍼는 스레드를 유지하는 역할을 한다. 
+현재 스레드에 대한 MessageQueue를 제공하는 일종의 작업자입니다. Looper는 메시지 대기열을 반복하고 처리 할 해당 스레드에 메시지를 보냅니다.
+
+
+스레드당 하나의 루퍼와 메시지큐가 있다. 핸들러는 여러 개 있을 수 있다.
+장기 실행 작업을 실행하려면 스레드를 만들어야합니다. 핸들러는 두 스레드간에 통신하는 데 매우 편리한 개체입니다.
+그래서 우리는 핸들러와 스레드 사이에서 선택할 수 없습니다. 스레드를 사용하여 무거운 작업을 수행하고 백그라운드 스레드가 작업을 다른 스레드 (대부분의 경우 UI 스레드)에서 수행하도록 트리거하는 경우 핸들러를 사용합니다.
+MessageQueue를 사용하면 실행이 순차적이므로 동시 스레드의 경우 경쟁 조건을 피할 수 있습니다. 일반적으로 작업이 완료되면 스레드를 다시 사용할 수 없습니다.
+하지만 루퍼의 도움을받는 스레드는 quit 메서드를 호출 할 때까지 활성 상태로 유지되므로 백그라운드에서 작업을 실행할 때마다 새 인스턴스를 만들 필요가 없습니다.
+
+
+# 스레드 클래스 종류
+HandlerThread: Thread for callbacks
+ThreadPoolExecutor: Running lots of parallel work
+IntentService: Helps get intents off the UI thread
+
+
+## HandlerThread
+일반적인 자바 스레드 클래스에 서브클래스다. 장기 실행 스레드로서 큐에서 작업을 꺼내 실행한다. 다음과 같은 요소와 연계된다.
+
+루퍼: 스레드를 유지하고 메시지큐를 갖고 있다.
+메시지큐: 루퍼가 보낸 메시지 목록들을 갖고있다.
+핸들러: 스레드의 메시지큐를 이용해 메시지를 보내고 처리할 수 있게 해준다.
+
+UI업데이트 하지 않는 백그라운드 장기 실행 작업에 적합하다
+
+## ThreadPoolExecutor
+
+스레드들에 작업을 할당하고 유지시키며 종료시킨다. 
+내부에 워크큐가 있어서 스레드들에 작업들을 할당하고 상태를 관리한다.
+
+
+## Runnable
+스레드에서 실행할 코드다
+```JAVA
+Runnable mRunnable = new Runnable() {
+  @Override
+  public void run() {
+  // Do some work
+  }
+};
+
+```
+## Executor
+task execution으로부터 작업을 분리하고 Runnable을 실행한다
+```JAVA
+Executor mExecutor = Executors.newSingleThreadExecutor(); mExecutor.execute(mRunnable);
+```
+## ExecutorService
+비동기 작업을 관리하는 Executor다.
+
+## ThreadPoolExecutor
+스레드 풀에 작업을 할당하는 ExecutorService다.
+
+PU가 특정 수의 스레드 만 병렬로 실행할 수 있기 때문에 더 많은 스레드가 항상 좋은 것은 아닙니다. 이 숫자를 초과하면 CPU는 우선 순위에 따라 할당 할 스레드를 결정하기 위해 비용이 많이 드는 계산을해야합니다.
+ThreadPoolExecutor의 인스턴스를 만드는 동안 초기 스레드 수와 최대 스레드 수를 지정할 수 있습니다. 스레드 풀의 작업 부하가 변경되면 일치하는 라이브 스레드 수를 확장합니다.
+
+
+ThreadPoolExecutor 는 많은 수의 작업을 병렬적으로 실행할때 사용한다.큐에 작업추가하기, 작업 취소, 작업 우선순위 지정을 지원한다.
+
+
+## IntentService
+서비스의 서브클래스다.
+
+서비스는 앱이 종료된 이후에 작업이 필요할때 유용하다.
+서비스는 백그라운드에서 오랬동안 실행될 수 있다. 
+
+인텐트 서비스는 일반 서비스와 동일한 방식으로 시작됩니다 (메인 스레드에서 startService ()를 호출하여). onStartCommand ()가 아닌 onHandleIntent ()에서 각 인 텐트를 처리합니다. 작업자 스레드를 사용하고 작업이 부족하면 자체적으로 중지됩니다. 이를 사용하려면 IntentService를 확장하고 onHandleIntent ()를 구현해야합니다.
+참고 : IntentService는 단일 작업자 스레드에서 실행되는 반면 Service는 기본 스레드에서 실행됩니다. 한 번에 하나의 요청 만 처리됩니다.
+IntentService에는 Android 8.0 (API 레벨 26)에 적용되는 모든 백그라운드 실행 제한이 적용됩니다. 대부분의 경우 Android 8.0 이상에서 실행할 때 서비스 대신 작업을 사용하는 JobIntentService를 사용하는 것이 좋습니다.
+
+IntentService는 요청시 비동기 요청을 처리합니다. 서비스가 여러 요청을 동시에 처리 할 필요가없는 경우 가장 좋은 옵션입니다.
 
 
